@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Growtopia Seed Splicing Flowchart</title>
+    <style>
+        :root {
+            --bg-primary: #1a1a2e;
+            --bg-secondary: #16213e;
+            --bg-card: #1f2b47;
+            --bg-card-hover: #253355;
+            --text-primary: #ffffff;
+            --text-secondary: #c8d6e5;
+            --text-muted: #8395a7;
+            --gold: #ffd700;
+            --gold-light: #ffed4a;
+            --tier1: #4caf50;
+            --tier2: #42a5f5;
+            --tier3: #ab47bc;
+            --tier4: #ff9800;
+            --tier5: #ef5350;
+            --tier6: #26c6da;
+            --tier7: #ec407a;
+            --tier8: #5c6bc0;
+            --tier9: #ff7043;
+            --tier10: #26a69a;
+            --tier11: #7e57c2;
+            --tier12: #ffca28;
+            --tier13: #8d6e63;
+            --tier14: #78909c;
+            --tier15: #9ccc65;
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --border-medium: rgba(255, 255, 255, 0.15);
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(160deg, #0f0c29, #1a1a2e, #16213e);
+            background-attachment: fixed;
+            padding: 15px;
+            min-height: 100vh;
+            color: var(--text-primary);
+        }
+        
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        
+        h1 {
+            font-size: 2.2em;
+            background: linear-gradient(135deg, #ffd700, #ffaa00, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 4px;
+            font-weight: 900;
+            letter-spacing: 1px;
+        }
+        
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 0.9em;
+        }
+        
+        .search-area {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 15px;
+            border: 1px solid var(--border-subtle);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .search-box {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        input {
+            flex: 1;
+            min-width: 250px;
+            padding: 12px 16px;
+            font-size: 14px;
+            border: 2px solid var(--border-medium);
+            border-radius: 10px;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.12);
+        }
+        
+        input::placeholder { color: var(--text-muted); }
+        
+        .btn {
+            padding: 12px 20px;
+            font-size: 13px;
+            font-weight: 700;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        
+        .btn-search {
+            background: linear-gradient(135deg, #ffd700, #ffaa00);
+            color: #1a1a2e;
+            box-shadow: 0 3px 12px rgba(255, 215, 0, 0.2);
+        }
+        
+        .btn-search:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 215, 0, 0.35);
+        }
+        
+        .btn-clear {
+            background: transparent;
+            color: #ff6b6b;
+            border: 2px solid #ff6b6b;
+        }
+        
+        .btn-clear:hover {
+            background: rgba(255, 107, 107, 0.1);
+            transform: translateY(-2px);
+        }
+        
+        .view-toggle {
+            display: flex;
+            gap: 6px;
+            justify-content: center;
+            margin-top: 14px;
+            flex-wrap: wrap;
+        }
+        
+        .view-btn {
+            padding: 7px 14px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 2px solid var(--border-medium);
+            color: var(--text-secondary);
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+        
+        .view-btn:hover { border-color: var(--gold); color: var(--gold); }
+        
+        .view-btn.active {
+            background: rgba(255, 215, 0, 0.12);
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+        
+        .suggestions {
+            margin-top: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            justify-content: center;
+            max-height: 150px;
+            overflow-y: auto;
+            padding: 5px 0;
+        }
+        
+        .suggestion-chip {
+            background: rgba(255, 255, 255, 0.06);
+            padding: 5px 12px;
+            border-radius: 16px;
+            font-size: 11px;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: var(--text-secondary);
+            border: 1px solid transparent;
+        }
+        
+        .suggestion-chip:hover {
+            background: rgba(255, 215, 0, 0.15);
+            color: var(--gold);
+            border-color: var(--gold);
+        }
+        
+        /* ============ ZOOM CONTROLS ============ */
+        .zoom-controls {
+            display: flex;
+            gap: 6px;
+            justify-content: center;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        
+        .zoom-btn {
+            padding: 6px 14px;
+            font-size: 14px;
+            font-weight: 700;
+            background: rgba(255, 255, 255, 0.06);
+            border: 2px solid var(--border-medium);
+            color: var(--text-secondary);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+        
+        .zoom-btn:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+            background: rgba(255, 215, 0, 0.1);
+        }
+        
+        .zoom-level {
+            color: var(--gold);
+            font-weight: 700;
+            font-size: 13px;
+            min-width: 55px;
+            text-align: center;
+        }
+        
+        .flowchart-wrapper {
+            position: relative;
+        }
+        
+        .flowchart {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            padding: 20px;
+            min-height: 350px;
+            overflow: auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--border-subtle);
+            transition: all 0.3s;
+        }
+        
+        .flowchart::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        
+        .flowchart::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+            border-radius: 6px;
+        }
+        
+        .flowchart::-webkit-scrollbar-thumb {
+            background: var(--border-medium);
+            border-radius: 6px;
+        }
+        
+        /* ============ ZOOMABLE TREE VIEW ============ */
+        .tree-view .tree-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: max-content;
+            padding: 10px 20px;
+            transform-origin: top center;
+            transition: transform 0.3s ease;
+        }
+        
+        .tree-view .tree-root {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .tree-view .tree-branch {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 0;
+        }
+        
+        .tree-view .tree-children {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            align-items: flex-start;
+            flex-wrap: nowrap;
+            margin-top: 12px;
+            padding-top: 12px;
+            position: relative;
+        }
+        
+        .tree-view .tree-children::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 1.5px;
+            height: 12px;
+            background: linear-gradient(to bottom, rgba(255,215,0,0.5), transparent);
+        }
+        
+        .tree-view .tree-children::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 8%;
+            right: 8%;
+            height: 1.5px;
+            background: linear-gradient(to right, transparent, rgba(255,215,0,0.35), transparent);
+        }
+        
+        .tree-view .connector-label {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--bg-secondary);
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 9px;
+            color: var(--gold);
+            font-weight: 700;
+            white-space: nowrap;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            z-index: 2;
+            max-width: 95%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        /* ============ COMPACT LEVEL VIEW ============ */
+        .compact-view .tree-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            padding: 5px;
+        }
+        
+        .compact-view .tree-level {
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 10px;
+            padding: 12px 20px;
+            border: 1px solid var(--border-subtle);
+            width: 100%;
+            max-width: 1100px;
+            text-align: center;
+        }
+        
+        .compact-view .level-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border-subtle);
+            flex-wrap: wrap;
+        }
+        
+        .compact-view .level-badge {
+            padding: 5px 16px;
+            border-radius: 20px;
+            font-weight: 900;
+            font-size: 11px;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+        
+        .compact-view .level-badge.tier-target { 
+            background: linear-gradient(135deg, #ffd700, #ffaa00); 
+            color: #1a1a2e;
+            animation: glowBadge 2.5s ease-in-out infinite alternate;
+        }
+        
+        @keyframes glowBadge {
+            0% { box-shadow: 0 0 8px rgba(255, 215, 0, 0.3); }
+            100% { box-shadow: 0 0 20px rgba(255, 215, 0, 0.6); }
+        }
+        
+        .compact-view .level-badge.tier-1 { background: var(--tier1); color: white; }
+        .compact-view .level-badge.tier-2 { background: var(--tier2); color: white; }
+        .compact-view .level-badge.tier-3 { background: var(--tier3); color: white; }
+        .compact-view .level-badge.tier-4 { background: var(--tier4); color: white; }
+        .compact-view .level-badge.tier-5 { background: var(--tier5); color: white; }
+        .compact-view .level-badge.tier-6 { background: var(--tier6); color: white; }
+        .compact-view .level-badge.tier-7 { background: var(--tier7); color: white; }
+        .compact-view .level-badge.tier-8 { background: var(--tier8); color: white; }
+        .compact-view .level-badge.tier-9 { background: var(--tier9); color: white; }
+        .compact-view .level-badge.tier-10 { background: var(--tier10); color: white; }
+        .compact-view .level-badge.tier-11 { background: var(--tier11); color: white; }
+        .compact-view .level-badge.tier-12 { background: var(--tier12); color: #1a1a2e; }
+        .compact-view .level-badge.tier-13 { background: var(--tier13); color: white; }
+        .compact-view .level-badge.tier-14 { background: var(--tier14); color: white; }
+        .compact-view .level-badge.tier-15 { background: var(--tier15); color: #1a1a2e; }
+        
+        .compact-view .level-count {
+            color: var(--text-muted);
+            font-size: 10px;
+            font-weight: 600;
+        }
+        
+        .compact-view .level-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+        }
+        
+        .compact-view .level-arrow {
+            text-align: center;
+            color: var(--gold);
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            padding: 3px 0;
+        }
+        
+        /* ============ ITEM CARDS (Fixed overflow) ============ */
+        .item-card {
+            background: var(--bg-card);
+            border: 2px solid var(--border-subtle);
+            border-radius: 8px;
+            padding: 7px 10px;
+            display: inline-flex;
+            flex-direction: column;
+            gap: 3px;
+            font-weight: 600;
+            color: var(--text-primary);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            transition: all 0.25s;
+            cursor: pointer;
+            text-align: center;
+            min-width: 90px;
+            max-width: 180px;
+            width: fit-content;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            hyphens: auto;
+        }
+        
+        .item-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+            border-color: var(--gold);
+            background: var(--bg-card-hover);
+            z-index: 10;
+        }
+        
+        .item-card .item-name {
+            font-weight: 700;
+            font-size: 11px;
+            line-height: 1.25;
+            color: #ffffff;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            max-width: 160px;
+        }
+        
+        .item-card .item-recipe {
+            font-size: 9px;
+            color: var(--text-muted);
+            font-weight: 400;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 2px 6px;
+            border-radius: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 160px;
+        }
+        
+        .item-card .item-desc {
+            font-size: 8px;
+            color: var(--text-muted);
+            font-weight: 400;
+            font-style: italic;
+            line-height: 1.2;
+            word-wrap: break-word;
+            max-width: 160px;
+        }
+        
+        /* Target item */
+        .item-card.tier-target {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.12), rgba(255, 170, 0, 0.1));
+            border-color: var(--gold);
+            border-width: 2.5px;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.18);
+            animation: glow 2.5s ease-in-out infinite alternate;
+            min-width: 110px;
+            max-width: 220px;
+            padding: 10px 14px;
+        }
+        
+        .item-card.tier-target .item-name {
+            font-size: 14px;
+            color: var(--gold-light);
+            max-width: 200px;
+        }
+        
+        @keyframes glow {
+            0% { box-shadow: 0 0 10px rgba(255, 215, 0, 0.15); }
+            100% { box-shadow: 0 0 25px rgba(255, 215, 0, 0.35); }
+        }
+        
+        /* Tier color left borders */
+        .item-card.tier-1 { border-left: 3px solid var(--tier1); }
+        .item-card.tier-2 { border-left: 3px solid var(--tier2); }
+        .item-card.tier-3 { border-left: 3px solid var(--tier3); }
+        .item-card.tier-4 { border-left: 3px solid var(--tier4); }
+        .item-card.tier-5 { border-left: 3px solid var(--tier5); }
+        .item-card.tier-6 { border-left: 3px solid var(--tier6); }
+        .item-card.tier-7 { border-left: 3px solid var(--tier7); }
+        .item-card.tier-8 { border-left: 3px solid var(--tier8); }
+        .item-card.tier-9 { border-left: 3px solid var(--tier9); }
+        .item-card.tier-10 { border-left: 3px solid var(--tier10); }
+        .item-card.tier-11 { border-left: 3px solid var(--tier11); }
+        .item-card.tier-12 { border-left: 3px solid var(--tier12); }
+        .item-card.tier-13 { border-left: 3px solid var(--tier13); }
+        .item-card.tier-14 { border-left: 3px solid var(--tier14); }
+        .item-card.tier-15 { border-left: 3px solid var(--tier15); }
+        .item-card.tier-unknown { border-left: 3px solid #f44336; opacity: 0.6; }
+        
+        .item-card .tier-tag {
+            display: inline-block;
+            padding: 1px 5px;
+            border-radius: 5px;
+            font-size: 7px;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+            align-self: center;
+        }
+        
+        .item-card .tier-tag.tag-1 { background: var(--tier1); color: white; }
+        .item-card .tier-tag.tag-2 { background: var(--tier2); color: white; }
+        .item-card .tier-tag.tag-3 { background: var(--tier3); color: white; }
+        .item-card .tier-tag.tag-4 { background: var(--tier4); color: white; }
+        .item-card .tier-tag.tag-5 { background: var(--tier5); color: white; }
+        
+        /* ============ LIST VIEW ============ */
+        .list-view .section {
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 10px;
+            padding: 14px;
+            margin-bottom: 10px;
+            border: 1px solid var(--border-subtle);
+        }
+        
+        .list-view .section h3 {
+            color: var(--gold);
+            margin-bottom: 10px;
+            font-size: 14px;
+            text-align: center;
+        }
+        
+        .list-view .items-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+        }
+        
+        /* Legend & Stats */
+        .legend {
+            margin-top: 12px;
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            font-size: 10px;
+            background: var(--bg-secondary);
+            padding: 10px 14px;
+            border-radius: 10px;
+            color: var(--text-secondary);
+            border: 1px solid var(--border-subtle);
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-weight: 600;
+        }
+        
+        .legend-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 2px;
+            flex-shrink: 0;
+        }
+        
+        .stats {
+            text-align: center;
+            color: var(--text-muted);
+            margin-top: 10px;
+            font-size: 11px;
+            background: var(--bg-secondary);
+            padding: 8px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--border-subtle);
+            font-weight: 500;
+        }
+        
+        .error-message {
+            color: #ff6b6b;
+            text-align: center;
+            padding: 30px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 40px 15px;
+        }
+        
+        .empty-state h3 { color: var(--gold); margin-bottom: 8px; font-size: 1.2em; }
+        .empty-state p { color: var(--text-muted); margin-bottom: 15px; font-size: 13px; }
+        
+        /* Zoom hint */
+        .zoom-hint {
+            font-size: 10px;
+            color: var(--text-muted);
+            text-align: center;
+            margin-top: 5px;
+        }
+        
+        @media (max-width: 768px) {
+            h1 { font-size: 1.6em; }
+            .item-card { font-size: 10px; padding: 5px 7px; min-width: 75px; max-width: 140px; }
+            .item-card .item-name { font-size: 10px; max-width: 120px; }
+            .item-card.tier-target { min-width: 90px; max-width: 180px; padding: 7px 10px; }
+            .item-card.tier-target .item-name { font-size: 12px; max-width: 160px; }
+            .tree-view .tree-children { gap: 6px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌱 Growtopia Seed Splicer 🌿</h1>
+            <div class="subtitle">Complete Splicing Flowchart • Tier Labels • Color Coded</div>
+        </div>
+        
+        <div class="search-area">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="🔍 Search any seed... (e.g., Dragon Gate, Rainbow Wings)" autocomplete="off">
+                <button onclick="generateFlowchart()" class="btn btn-search">🔍 Generate</button>
+                <button onclick="clearFlowchart()" class="btn btn-clear">✕ Clear</button>
+            </div>
+            <div class="view-toggle">
+                <button class="view-btn active" onclick="setView('tree')">🌳 Tree View</button>
+                <button class="view-btn" onclick="setView('compact')">📊 Compact View</button>
+                <button class="view-btn" onclick="setView('list')">📋 Base Seeds List</button>
+            </div>
+            <div class="suggestions" id="suggestions"></div>
+        </div>
+        
+        <!-- ZOOM CONTROLS -->
+        <div class="zoom-controls" id="zoomControls" style="display:none;">
+            <button class="zoom-btn" onclick="zoomTree(-0.15)" title="Zoom Out">🔍−</button>
+            <span class="zoom-level" id="zoomLevel">100%</span>
+            <button class="zoom-btn" onclick="zoomTree(0.15)" title="Zoom In">🔍+</button>
+            <button class="zoom-btn" onclick="resetZoom()" title="Reset Zoom">↺ Reset</button>
+            <span class="zoom-hint">Tip: Use Ctrl+Scroll to zoom too!</span>
+        </div>
+        
+        <div class="flowchart-wrapper">
+            <div class="flowchart" id="flowchart">
+                <div class="empty-state">
+                    <div style="font-size: 50px; margin-bottom: 15px;">🔮</div>
+                    <h3>Ready to Splice!</h3>
+                    <p>Search for any item to see its complete crafting tree</p>
+                    <div style="display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;">
+                        <span class="suggestion-chip" onclick="quickSearch('Dragon Gate')">🐉 Dragon Gate</span>
+                        <span class="suggestion-chip" onclick="quickSearch('Rainbow Wings')">🦋 Rainbow Wings</span>
+                        <span class="suggestion-chip" onclick="quickSearch('Mini Mammoth Leash')">🦣 Mini Mammoth</span>
+                        <span class="suggestion-chip" onclick="quickSearch('Diamond Ring')">💍 Diamond Ring</span>
+                        <span class="suggestion-chip" onclick="quickSearch('Golden Block')">✨ Golden Block</span>
+                        <span class="suggestion-chip" onclick="quickSearch('Disco Ball')">🪩 Disco Ball</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="legend">
+            <div class="legend-item"><span class="legend-dot" style="background: var(--tier1);"></span> T1 Base</div>
+            <div class="legend-item"><span class="legend-dot" style="background: var(--tier2);"></span> T2</div>
+            <div class="legend-item"><span class="legend-dot" style="background: var(--tier3);"></span> T3</div>
+            <div class="legend-item"><span class="legend-dot" style="background: var(--tier4);"></span> T4</div>
+            <div class="legend-item"><span class="legend-dot" style="background: var(--tier5);"></span> T5</div>
+            <div class="legend-item"><span class="legend-dot" style="background: var(--tier7);"></span> T6-8</div>
+            <div class="legend-item"><span class="legend-dot" style="background: var(--tier10);"></span> T9-12</div>
+            <div class="legend-item"><span class="legend-dot" style="background: var(--tier13);"></span> T13+</div>
+            <div class="legend-item"><span class="legend-dot" style="background: #ffd700; box-shadow: 0 0 6px #ffd700;"></span> Target</div>
+        </div>
+        <div class="stats" id="stats"></div>
+    </div>
+
+    <script>
+        // ============================================
+        // ITEM DESCRIPTIONS
+        // ============================================
+        const itemDescriptions = {
+            "Dirt": "The most common block. Found everywhere!",
+            "Lava": "Hot molten rock. Don't touch!",
+            "Rock": "Solid block found naturally.",
+            "Cave Background": "Dark cave background.",
+            "Sand": "Found in deserts and beaches.",
+            "Door": "Basic entrance. Dirt + Cave BG.",
+            "Grass": "Green grass. Dirt + Rock.",
+            "Wood Block": "Basic block. Dirt + Lava.",
+            "Dragon Gate": "Mystical gate. Venus Guytrap + Portcullis.",
+            "Rainbow Wings": "Colorful wings. Emerald + Ruby Block.",
+            "Mini Mammoth Leash": "Cute mini mammoth pet!",
+            "Diamond Ring": "Golden Block + Crystal Block.",
+            "Golden Block": "Steel Block + Yellow Block.",
+            "Disco Ball": "Window + Boombox. Party time!",
+            "Steel Block": "Purple Block + Portcullis.",
+        };
+        
+        function getItemDescription(name) { return itemDescriptions[name] || ''; }
+        
+        // ============================================
+        // DATABASE
+        // ============================================
+        const recipes = new Map();
+        const tier1Seeds = new Set([
+            "Dirt", "Lava", "Rock", "Cave Background", "Sand", "Martian Soil", 
+            "Mars Rock", "Obelisk", "Sandstone Wall", "Boulder", "Garbage", 
+            "Ocean Rock", "Magic Egg", "Deep Sand", "Deep Rock", "Crystal Block",
+            "Hedge", "Sequoia Tree", "Buffalo", "Swiss Cheese Block",
+            "Pastel Blue Block", "Pastel Pink Block", "Pastel Yellow Block",
+            "Pastel Green Block", "Pastel Aqua Block", "Pastel Orange Block",
+            "Pastel Purple Block", "E-Z Cook Oven", "Theater Curtain",
+            "Happy Unicorn Block", "Pastel Pink Flower Block", "Cultist Hood",
+            "Magnifying Glass", "StarBoard", "Flamethrower", "Spiritual Resonator",
+            "Tiny Horsie", "Cow", "Wheat", "Egg", "Milk", "Sugar Cane",
+            "Bread", "Dough", "Chemical P", "Chemical Y", "Chemical B",
+            "Chemical G", "Chemical R", "Mysterious Chemical", "Transmog Crystal"
+        ]);
+        
+        const recipeList = [
+            "Door = Dirt + Cave Background", "Grass = Dirt + Rock", "Wood Block = Dirt + Lava",
+            "Glass Pane = Rock + Lava", "Sign = Cave Background + Rock", "Lava Rock = Lava + Cave Background",
+            "Martian Tree = Martian Soil + Mars Rock", "Wooden Background = Grass + Door",
+            "Pointy Sign = Door + Sign", "Crappy Sign = Door + Dirt", "Daisy = Grass + Dirt",
+            "Wooden Platform = Wood Block + Grass", "Rock Background = Rock + Door", "Bricks = Rock + Grass",
+            "Rose = Grass + Lava", "Super Crate Box = Dirt + Sign", "Mushroom = Cave Background + Grass",
+            "Cargo Shorts = Dirt + Wood Block", "Amber Glass = Dirt + Glass Pane", "Happy Joy Plaque = Door + Cave Background",
+            "Torch = Sign + Lava", "Wheat = Grass + Sand", "Terracotta Pot = Martian Tree + Martian Soil",
+            "Danger Sign = Lava + Pointy Sign", "Window = Glass Pane + Wooden Background",
+            "Shallot Mustache = Mushroom + Grass", "Grey Block = Bricks + Rock", "Black Block = Bricks + Cave Background",
+            "White Block = Bricks + Mushroom", "Red Block = Bricks + Lava", "Yellow Block = Bricks + Daisy",
+            "Green Block = Bricks + Grass", "Aqua Block = Bricks + Glass Pane", "Brown Block = Bricks + Dirt",
+            "Poppy = Rose + Daisy", "Flowery Wallpaper = Wooden Background + Daisy",
+            "Wooden Table = Wooden Platform + Wood Block", "Messy Brown Hair = Crappy Sign + Grass",
+            "Mud Glob = Daisy + Dirt", "Stinky Sock = Mushroom + Dirt", "Tan Shirt = Rock Background + Dirt",
+            "Cliffside = Rock Background + Boulder", "Dungeon Door = Door + Window",
+            "Shades = Black Block + Glass Pane", "Green Shirt = Grass + Green Block", "Tuxedo = Grey Block + Rose",
+            "Brown Shoes = Cave Background + Brown Block", "Boots = Rock + Black Block", "Red Hair = Grass + Red Block",
+            "Jeans = Aqua Block + Rock", "Wooden Window = Window + Wooden Background", "Top Hat = Black Block + Mushroom",
+            "Brown Hair = Dirt + Brown Block", "Black Pants = Door + Black Block", "Green Skirt = Poppy + Green Block",
+            "Blonde Bombshell = Yellow Block + Grass", "Toilet = Crappy Sign + Brown Block",
+            "Painting: Yerfdog = Wooden Background + White Block", "Painting: Dink Duck = Yellow Block + Wooden Background",
+            "Brick Background = Bricks + Black Block", "Red Riding Hood = Red Block + Mushroom",
+            "Hot Head = Lava + Red Block", "Cyclopean Visor = Window + Red Block",
+            "Biker Stache = Brown Block + Grass", "X-Ray Specs = Glass Pane + White Block",
+            "Gold-Rimmed Glasses = Yellow Block + Window", "Death Spikes = Danger Sign + Rock Background",
+            "Orange Block = Bricks + Poppy", "Bush = Poppy + Rose", "Stripey Wallpaper = Green Block + Aqua Block",
+            "Referee Shirt = Black Block + White Block", "Flashlight = Black Block + Yellow Block",
+            "Rooster Hat = Yellow Block + White Block", "Santa Hat = Red Block + White Block",
+            "Santa Pants = Lava + Grey Block", "Santa Vest = Lava + White Block", "Evil Bricks = Lava + Black Block",
+            "Long Brown Hair = Wooden Table + Grass", "Stone Wall = Grey Block + Rock",
+            "Lovely Pink Dress = Flowery Wallpaper + Mushroom", "Glass Block = Aqua Block + Glass Pane",
+            "Sheet Music: Blank = Super Crate Box + White Block", "Red Bricks = Red Block + Bricks",
+            "Pencil = Yellow Block + Wood Block", "Worthless Rags = Dirt + Mud Glob",
+            "Barn Block = Super Crate Box + Red Block", "Red Wood Wall = Red Block + Wooden Background",
+            "Rock Platform = Cliffside + Martian Rock", "Baseball Cap = Bush + Wooden Platform",
+            "Portcullis = Dungeon Door + Death Spikes", "Olde Timey Radio = Toilet + Dungeon Door",
+            "Spikey Hair = Death Spikes + Yellow Block", "Afro = Bush + Black Block",
+            "Patent Leather Shoes = Brick Background + Grey Block", "Green Blouse = Bush + Green Block",
+            "Briefcase = Brown Block + Stripey Wallpaper", "Sword = Death Spikes + Rock Background",
+            "Red Coat = Red Block + Bush", "Devil Horns = Lava + Death Spikes",
+            "Big Glasses = Window + Wooden Window", "Blueberry = Bush + Mushroom",
+            "Burglar Mask = Cave Background + Brick Background", "Froghat = Aqua Block + Bush",
+            "Wooden Chair = Wooden Platform + Toilet", "House Entrance = Dungeon Door + Door",
+            "Bathtub = Toilet + White Block", "White Beard = White Block + Bush",
+            "Asbestos Boots = Evil Bricks + Yellow Block", "Cuzco Wall Mount = Painting: Yerfdog + Dungeon Door",
+            "Polka Dot Block = White Block + Orange Block", "Checker Wallpaper = Window + Evil Bricks",
+            "Viking Helmet = Stone Wall + Pointy Sign", "Pigtails = Orange Block + Daisy",
+            "Cactus = Death Spikes + Bush", "Dresser = Wooden Table + Dungeon Door",
+            "Big Old Sideways Arrow = Orange Block + Pointy Sign",
+            "Sheet Music: Piano Note = Sheet Music: Blank + Green Block",
+            "Sheet Music: Drums = Sheet Music: Blank + Brown Block", "Barrel = Dungeon Door + Super Crate Box",
+            "Grimstone = Grass + Stone Wall", "Biohazard Sign = Danger Sign + Orange Block",
+            "Gambler's Visor = Green Block + Glass Block", "Water Bucket = Toilet + Aqua Block",
+            "Barn Door = Door + Barn Block", "Tomato = Red Bricks + Mud Glob", "Sidewalk = Red Bricks + Grey Block",
+            "Exclamation Sign = Barn Block + Martian Tree", "Foliage = Bush + Hedge",
+            "Staircase = Red Wood Wall + Wooden Platform", "Red Glass Block = Glass Block + Red Block",
+            "Blue Glass Block = Glass Block + Red Block", "Tiger Block = Black Block + Orange Block",
+            "Messy Auburn Tresses = Red Bricks + Crappy Sign", "Just One Boxing Glove = Red Block + Blueberry",
+            "Pickaxe = Portcullis + Cave Background", "Brainwave Capacitor = Olde Timey Radio + Yellow Block",
+            "TV Head = Olde Timey Radio + Wood Block", "Blue Block = Bricks + Blueberry",
+            "Picket Fence = Wooden Chair + White Block", "Long Black Hair = Black Block + Portcullis",
+            "Bed = Wooden Chair + Mushroom", "Snorkel = Bathtub + Glass Pane",
+            "Clown Nose = Tomato + Happy Joy Plaque", "Clown Pants = Polka Dot Block + Happy Joy Plaque",
+            "Rubber Ducky = Bathtub + Painting: Dink Duck",
+            "Tie Dyed Shirt = Polka Dot Block + Checker Wallpaper", "Sexy Boxers = Polka Dot Block + Rose",
+            "Monster Feet = Devil Horns + Green Block", "Bubble Wrap = Blueberry + Glass Pane",
+            "Sandstone = Cactus + Dirt", "Plumbing = Bathtub + Green Block",
+            "Big Old Down Arrow = Pointy Sign + Devil Horns",
+            "Sheet Music: Sharp Piano = Sheet Music: Piano Note + Death Spikes",
+            "Sheet Music: Flat Piano = Sheet Music: Piano Note + Rock",
+            "Secret Passage = Wood Block + Big Old Sideways Arrow",
+            "Lattice Background = Wooden Chair + Wooden Background",
+            "Tangram Block = Checker Wallpaper + Grey Block", "Baseball Bat = House Entrance + Sign",
+            "Apple = Red Bricks + Blueberry", "School Desk = Orange Block + Wooden Chair",
+            "Grey Hair Bun = Olde Timey Radio + Grey Block", "Zombie-Stompin' Boots = Grimstone + Death Spikes",
+            "Barky's Mask = Barrel + Painting: Yerfdog", "Wrought-Iron Fence = Portcullis + Pencil",
+            "Seaweed = Bush + Water Bucket", "Ancient Stone Gate = Sandstone Wall + Portcullis",
+            "Street Sign = Pointy Sign + Sidewalk", "Tenement Building = House Entrance + Garbage",
+            "Gargoyle = Grimstone + Devil Horns", "Olde-Timey Hat = Olde Timey Radio + Brown Block",
+            "Climbing Vine = Foliage + Staircase", "3D Glasses = Red Glass Block + Blue Glass Block",
+            "Ski Cap = Blue Block + Mushroom", "Purple Block = Red Block + Blue Block",
+            "Note Block = Blue Block + Olde Timey Radio", "Checkered Pajamas = Checker Wallpaper + Bed",
+            "Peg Leg = Rubber Ducky + Wooden Table", "Music Box = Rubber Ducky + Olde Timey Radio",
+            "Dreamstone Block = Bed + Orange Block", "Das Red Balloon = Bubble Wrap + Red Block",
+            "Blue Star Wallpaper = Blue Block + Amber Glass", "Wall Like An Egyptian = Sandstone + Mud Glob",
+            "Backpack = Bed + Super Crate Box", "Red Sweatpants = Big Old Down Arrow + White Block",
+            "Sheet Music: Bass Note = Sheet Music: Blank + Blue Block",
+            "Copper Plumbing = Plumbing + Orange Block", "Granite Block = Sandstone + Stone Wall",
+            "Iron Bars = Plumbing + Death Spikes", "Acid = Plumbing + Cactus",
+            "Antidote = Blueberry + Apple", "Military Radio = Biohazard Sign + Sheet Music: Sharp Piano",
+            "Screen Door = Lattice Background + Door", "Pitchfork = Wrought-Iron Fence + Crappy Sign",
+            "Sugar Cane = Seaweed + Happy Joy Plaque",
+            "Secret Of Growtopia = Sheet Music: Blank + Secret Passage",
+            "Western Building = Sand + Tenement Building", "Rustic Fence = Crappy Sign + Picket Fence",
+            "For Sale Sign = Street Sign + Red Block", "Gem Sign = Street Sign + Yellow Block",
+            "Coral = Seaweed + Ocean Rock", "Clown Shoes = Rubber Ducky + Red Block",
+            "Amphora = Ancient Stone Gate + Barrel", "Long Black Bangs = Black Block + Big Old Down Arrow",
+            "Long Blonde Bangs = Sandstone Wall + Big Old Down Arrow",
+            "Purple Thong = Purple Block + Danger Sign", "Purple Bikini Top = Purple Block + Rose",
+            "Steel Block = Purple Block + Portcullis", "Purple Mohawk = Picket Fence + Purple Block",
+            "Rainbow Block = Purple Block + Orange Block", "Monocle = Music Box + Window",
+            "Poodle Skirt = Das Red Balloon + Dreamstone Block", "Cloudstone Block = Dreamstone Block + Aqua Block",
+            "Lollipop = Purple Block + Blueberry", "Table Lamp = Blue Star Wallpaper + Wooden Table",
+            "Race Start Flag = Blue Star Wallpaper + Pointy Sign", "Big Old Up Arrow = Das Red Balloon + Pointy Sign",
+            "Sheet Music: Sharp Bass = Sheet Music: Bass Note + Death Spikes",
+            "Sheet Music: Flat Bass = Sheet Music: Bass Note + Rock",
+            "Marble Block = Granite Block + Dreamstone Block", "Jail Door = Iron Bars + Portcullis",
+            "Toxic Waste Barrel = Acid + Barrel", "Card Block = Tangram Block + Das Red Balloon",
+            "Showgirl Leggings = Blue Star Wallpaper + Lattice Background",
+            "Showgirl Headdress = Blue Star Wallpaper + Portcullis", "Neon Lights = Glass Block + Purple Block",
+            "Velvet Rope = Copper Plumbing + Big Old Sideways Arrow",
+            "Western Banner = Western Building + Sign", "Saloon Doors = Western Building + Door",
+            "Cutaway Building = Western Building + Tenement Building", "Cash Register = Military Radio + Gargoyle",
+            "Display Box = Glass Block + Music Box", "Ducky Pajama Pants = Rubber Ducky + Dreamstone Block",
+            "Hospital Bed = Bed + Screen Door", "Purple Stuff = Coral + Purple Block",
+            "Orange Stuff = Coral + Orange Block", "Potted Daisy = Amphora + Daisy",
+            "Space Connector = Copper Plumbing + Gargoyle", "Ponytail = Rustic Fence + School Desk",
+            "Path Marker = Rustic Fence + Exclamation Sign", "Boombox = Steel Block + Black Block",
+            "Jetpack = Lava + Steel Block", "Robot Wants Dubstep = Note Block + Steel Block",
+            "Golden Block = Steel Block + Yellow Block", "The Darkness = Steel Block + Evil Bricks",
+            "Magic Bacon Wallpaper = Rainbow Block + House Entrance", "Plate Mail = Portcullis + Steel Block",
+            "Ice = Cloudstone Block + Glass Pane", "Race End Flag = Race Start Flag + Checker Wallpaper",
+            "Checkpoint = Cloudstone Block + Bubble Wrap", "Blue Wristband = Race Start Flag + Blueberry",
+            "Ladder = Big Old Up Arrow + Wooden Platform", "Bookcase = Rainbow Block + Dresser",
+            "Red Sportsball Jersey = Big Old Up Arrow + White Block",
+            "Pinball Bumper = Blue Star Wallpaper + Steel Block", "Steel Girder = Steel Block + Lattice Background",
+            "Mailbox = Steel Block + Big Old Up Arrow", "Clouds = Cloudstone Block + Glass Block",
+            "Password Door = Jail Door + Steel Block", "Roulette Wheel = Card Block + Cuzco Wall Mount",
+            "Farmgirl Hair = Velvet Rope + Poppy", "Science Station = Toxic Waste Barrel + Military Radio",
+            "Streetlamp = Neon Lights + Plumbing", "Cowboy Hat = Sand + Big Old Up Arrow",
+            "Sheriff's Vest = Jail Door + Blue Star Wallpaper", "Shop Sign = Western Banner + Pastel Blue Block",
+            "Ducky Pajama Top = Rubber Ducky + Cloudstone Block",
+            "Television = Olde Timey Radio + Saloon Doors", "Couch = Hospital Bed + Stripey Wallpaper",
+            "Pillar = Marble Block + Ancient Stone Gate", "Crazy Purple Hair = Sheet Music: Sharp Bass + Coral",
+            "Solar Panel = Potted Daisy + Glass Pane", "Porthole = Space Connector + Window",
+            "Jellyfish = Neon Lights + Climbing Vine", "Marquee Block = Gem Sign + Neon Lights",
+            "Soda Jetpack = Bubble Wrap + Toxic Waste Barrel",
+            "Adventure Item - Rope = Wall Like An Egyptian + Velvet Rope",
+            "Adventure Item - Key = Wall Like An Egyptian + Jail Door",
+            "Drumkit = Toxic Waste Barrel + Sheet Music: Drums", "Hot Pink Highlights = Neon Lights + Black Block",
+            "Bee Hair Pin = Path Marker + Tiger Block", "Disco Ball = Window + Boombox",
+            "Fireplace = Evil Bricks + Golden Block", "Ninja Mask = The Darkness + Black Block",
+            "Ninja Tights = The Darkness + Purple Block", "Ninja Vest = The Darkness + Blue Block",
+            "Ninja Slippers = The Darkness + Brown Block", "High Tech Wall = Robot Wants Dubstep + Black Block",
+            "High Tech Block = Robot Wants Dubstep + Grey Block", "Fishnet Stockings = The Darkness + Boombox",
+            "Art Wall = Magic Bacon Wallpaper + Rainbow Block", "Venus Guytrap = Magic Bacon Wallpaper + Daisy",
+            "Air Robinsons = Race End Flag + Bubble Wrap", "Baneful Mask = The Darkness + Plumbing",
+            "Fishbowl = Ice + Wooden Window", "GrowBeats Headphones = Boombox + Note Block",
+            "Pinball Sproinger = Pinball Bumper + Mushroom", "Treasure Chest = Golden Block + Dresser",
+            "Golden Sword = Golden Block + Picket Fence", "Elvish Longbow = Ladder + Big Old Sideways Arrow",
+            "Blackrock Wall = The Darkness + Lava Rock", "Cybernetic Arm = Steel Girder + Boombox",
+            "Traffic Barricade = Table Lamp + Ladder", "Flipping Coin = Golden Block + Sheet Music: Drums",
+            "Showgirl Top = Blue Star Wallpaper + Ice", "Chicken = Rubber Ducky + Clouds",
+            "Blue Mailbox = Mailbox + Blue Block", "Fire Escape = Steel Girder + Ladder",
+            "Microwave = Television + Toxic Waste Barrel", "Guestbook = Bookcase + Shop Sign",
+            "Happy Sun Shirt = Solar Panel + Orange Block", "Bushy Beard = Bush + Sequoia Tree",
+            "Caveman Club = Sequoia Tree + Cutaway Building", "Cave Entrance = The Darkness + Cliffside",
+            "Black-Rimmed Glasses = The Darkness + Glass Pane", "Gold Chain = Golden Block + Climbing Vine",
+            "Sunken Anchor = Steel Girder + Deep Rock", "Theater Seat = Couch + Martian Soil",
+            "Black Beret = Jellyfish + The Darkness", "Coffee Maker = Science Station + Exclamation Sign",
+            "Adventure Item - Golden Idol = Wall Like An Egyptian + Golden Block",
+            "Pith Helmet = Pillar + Sandstone", "Checkered Dress = Race End Flag + Checker Wallpaper",
+            "Red Sun Dress = Solar Panel + Red Block", "Butterfly Hair Pin = Path Marker + Robot Wants Dubstep",
+            "Growbans = The Darkness + Window", "Red Wallpaper = Red Block + Magic Bacon Wallpaper",
+            "Orange Wallpaper = Orange Block + Magic Bacon Wallpaper",
+            "Yellow Wallpaper = Yellow Block + Magic Bacon Wallpaper",
+            "Green Wallpaper = Green Block + Magic Bacon Wallpaper",
+            "Aqua Wallpaper = Aqua Block + Magic Bacon Wallpaper",
+            "Blue Wallpaper = Blue Block + Magic Bacon Wallpaper",
+            "Purple Wallpaper = Purple Block + Magic Bacon Wallpaper",
+            "Grey Wallpaper = Grey Block + Magic Bacon Wallpaper",
+            "White Wallpaper = White Block + Magic Bacon Wallpaper",
+            "Black Wallpaper = Black Block + Magic Bacon Wallpaper",
+            "Brown Wallpaper = Brown Block + Magic Bacon Wallpaper",
+            "Ruby Slippers = Red Block + Disco Ball", "Mystery Block = Steel Block + Disco Ball",
+            "Golden Halo = Yellow Block + Disco Ball", "Fairy Crown = Grass + Disco Ball",
+            "Fairy Dress = Aqua Block + Disco Ball", "Fairy Skirt = Daisy + Disco Ball",
+            "Fairy Slippers = Poppy + Disco Ball", "Fairy Wings = Flowery Wallpaper + Disco Ball",
+            "Fairy Wand = Wood Block + Disco Ball", "Sack O' Joy = Note Block + Disco Ball",
+            "Saturday Night Vest = Golden Block + Disco Ball", "White Bellbottoms = White Block + Disco Ball",
+            "Rainbow Wig = Rainbow Block + Fireplace", "Cannon = Fireplace + Black Block",
+            "Chandelier = Fireplace + Golden Block", "Stove = Lava Rock + High Tech Block",
+            "Time-Space Rupture = High Tech Wall + House Entrance", "Space Helmet = Fishbowl + Checkpoint",
+            "Orange Portal = High Tech Wall + Orange Block", "Blue Portal = High Tech Block + Blue Block",
+            "Dragon Gate = Venus Guytrap + Portcullis", "Wizard's Robe = Purple Wallpaper + Happy Joy Plaque",
+            "Chalkboard = Grey Wallpaper + Painting: Yerfdog", "Crimson Eagle Wings = Red Wallpaper + Blue Wallpaper",
+            "Skeleton = Grey Wallpaper + Ice", "Hammer Pants = Purple Wallpaper + Tangram Block",
+            "Combat Vest = Green Wallpaper + Aqua Wallpaper", "Dice Block = Art Wall + Grey Block",
+            "Slot Machine = Roulette Wheel + Yellow Wallpaper",
+            "Zeta Reticulant Mask = Military Radio + Grey Wallpaper", "Refrigerator = Ice + Treasure Chest",
+            "Sproingy Eyes = Apple + Pinball Sproinger", "Overalls = Barrel + Blue Wallpaper",
+            "Achievement Block = Art Wall + Wood Block", "War Paint = Tomato + Fire Escape",
+            "Fire Hydrant = Red Wallpaper + Water Bucket", "Gothic Building = Orange Wallpaper + Blackrock Wall",
+            "Campfire = Fireplace + Cactus", "Open Sign = Street Sign + White Wallpaper",
+            "Meaty Apron = Chicken + Brick Background", "Foam Finger = White Wallpaper + Pointy Sign",
+            "Plain White Tee = White Wallpaper + White Block", "Astronaut Pack = Traffic Barricade + Super Crate Box",
+            "Moon Boots = Pinball Sproinger + Grey Block", "Compu Panel = High Tech Block + Neon Lights",
+            "Wetsuit Pants = Black Wallpaper + Yellow Block", "Wetsuit Top = Black Wallpaper + Swiss Cheese Block",
+            "Diving Bell = Fishbowl + Steel Block", "Great White Shark = White Wallpaper + Venus Guytrap",
+            "Giant Clam = Treasure Chest + Deep Sand", "Movie Screen = Television + Grey Wallpaper",
+            "Movie Camera = Porthole + Space Connector", "Clapboard = Traffic Barricade + Checker Wallpaper",
+            "Evil Brick Background = Evil Bricks + Red Wallpaper",
+            "Gateway To Adventure = Aqua Wallpaper + Ancient Stone Gate",
+            "Explorer's Shovel = Sunken Anchor + Pencil",
+            "Adventure Item - Torch = Wall Like An Egyptian + Fireplace",
+            "Cardboard Box = Brown Wallpaper + Happy Joy Plaque",
+            "Pirate Hat = Cannon + Mushroom", "Eyepatch = Cannon + Cuzco Wall Mount",
+            "Hoop Earrings = Golden Halo + Poppy", "Blueberry Pie = Stove + Blueberry",
+            "Chef Hat = Stove + Mushroom", "Apron = Stove + Checker Wallpaper",
+            "Spatula = Stove + Picket Fence", "Cigar = Time-Space Rupture + Lava Rock",
+            "TommyGun = Time-Space Rupture + Death Spikes", "Pinstripe Pants = Time-Space Rupture + Stripey Wallpaper",
+            "Pinstripe Suit = Time-Space Rupture + Rose", "Fedora = Time-Space Rupture + Black Block",
+            "Dame's Fedora = Time-Space Rupture + Poppy", "Blue Headband = Golden Halo + Race Start Flag",
+            "Victrola = Time-Space Rupture + Olde Timey Radio", "Art Deco Block = Time-Space Rupture + Grey Block",
+            "Flapper Dress = Time-Space Rupture + Lava", "Flapper Headband = Time-Space Rupture + Daisy",
+            "Bulletin Board = Lattice Background + Chalkboard", "Headsman's Axe = Pencil + Dragon Gate",
+            "Tombstone = Skeleton + Granite Block", "Ripper Wings = Chandelier + Devil Horns",
+            "Flaming Skull Mask = Skeleton + Torch", "Cow = Refrigerator + Brown Block",
+            "Laboratory = Refrigerator + Biohazard Sign", "Parasol = Clouds + Fire Hydrant",
+            "Straw Hat = Wheat + Golden Halo", "Tramsmog Crystal = Achievement Block + Purple Block",
+            "Mannequin = Skeleton + Barrel", "Roshambo Block = Dice Block + Boulder",
+            "Game Block = Slot Machine + Roulette Wheel", "Space Pants = Dice Block + Grey Block",
+            "Caveman Hair = Skeleton + Terracotta Pot", "Cavewoman Hair = Skeleton + Wheat",
+            "Director's Chair = Theater Curtain + Wooden Chair", "Knight Helmet = Grimstone + Steel Girder",
+            "Lazy Cobra = Great White Shark + Sand",
+            "Tavern Sign = Art Deco Block + Sign", "Scoreboard = Table Lamp + Bulletin Board",
+            "Rocket Thruster = E-Z Cook Oven + Big Old Up Arrow", "Cow Cube = Cow + Barn Block",
+            "Game Grave = Game Block + Tombstone", "Whatchamacallit = Laboratory + Compu Panel",
+            "Ice Cube = Cow Cube + Ice", "Frozen DNA Fragment A = Cuzco Wall Mount + Ice Cube",
+            "Frozen DNA Fragment B = Buffalo + Ice Cube", "Ice Calf Leash = Cow Cube + Ice Cube",
+            "Mini Mammoth Leash = Frozen DNA Fragment A + Frozen DNA Fragment B",
+            "Diamond Ring = Golden Block + Crystal Block", "Ruby Block = Dreamstone Block + Crystal Block",
+            "Emerald Block = Acid + Crystal Block", "Emerald Necklace = Emerald Block + Climbing Vine",
+            "Rainbow Wings = Emerald Block + Ruby Block", "Winter Gift = Sheet Music: Flat Bass + Sheet Music: Bass Note",
+            "Snowy Rocks = Ice + Rock", "Winter Scarf = Snowy Rocks + Aqua Block",
+            "Yeonnalligi = Blue Portal + Orange Portal", "Holiday Gift Box = Slot Machine + Treasure Chest"
+        ];
+        
+        recipeList.forEach(line => {
+            if (line.includes(" = ")) {
+                const [result, ingredients] = line.split(" = ");
+                const [ing1, ing2] = ingredients.split(" + ");
+                if (ing1 && ing2 && result) recipes.set(result.trim(), [ing1.trim(), ing2.trim()]);
+            }
+        });
+        
+        // ============================================
+        // ZOOM STATE
+        // ============================================
+        let currentZoom = 1;
+        let currentView = 'tree';
+        
+        function zoomTree(delta) {
+            currentZoom = Math.max(0.25, Math.min(2, currentZoom + delta));
+            currentZoom = Math.round(currentZoom * 100) / 100;
+            applyZoom();
+        }
+        
+        function resetZoom() {
+            currentZoom = 1;
+            applyZoom();
+        }
+        
+        function applyZoom() {
+            const container = document.querySelector('.tree-view .tree-container');
+            if (container) {
+                container.style.transform = `scale(${currentZoom})`;
+            }
+            const zoomLevel = document.getElementById('zoomLevel');
+            if (zoomLevel) {
+                zoomLevel.textContent = Math.round(currentZoom * 100) + '%';
+            }
+        }
+        
+        // Ctrl+Scroll zoom
+        document.addEventListener('wheel', function(e) {
+            if (e.ctrlKey && currentView === 'tree') {
+                e.preventDefault();
+                const delta = e.deltaY > 0 ? -0.1 : 0.1;
+                zoomTree(delta);
+            }
+        }, { passive: false });
+        
+        // ============================================
+        // TREE FUNCTIONS
+        // ============================================
+        function buildTree(itemName, depth = 0, visited = new Set()) {
+            if (depth > 15) return { name: itemName, children: [], tooDeep: true, tier: 'deep', depth };
+            if (visited.has(itemName)) return { name: itemName, children: [], cycle: true, tier: 'cycle', depth };
+            visited.add(itemName);
+            if (tier1Seeds.has(itemName)) return { name: itemName, children: [], isTier1: true, tier: 1, depth };
+            const recipe = recipes.get(itemName);
+            if (!recipe) return { name: itemName, children: [], unknown: true, tier: 'unknown', depth };
+            const [ing1, ing2] = recipe;
+            return {
+                name: itemName, recipe: `${ing1} + ${ing2}`, tier: depth + 1, depth,
+                children: [buildTree(ing1, depth + 1, new Set(visited)), buildTree(ing2, depth + 1, new Set(visited))]
+            };
+        }
+        
+        function getBaseSeeds(node, seeds = new Set()) {
+            if (!node) return seeds;
+            if (node.isTier1) seeds.add(node.name);
+            if (node.children) node.children.forEach(c => getBaseSeeds(c, seeds));
+            return seeds;
+        }
+        
+        function getTreeLevels(node, level = 0, levels = new Map()) {
+            if (!node) return levels;
+            if (!levels.has(level)) levels.set(level, []);
+            const names = levels.get(level).map(n => n.name);
+            if (!names.includes(node.name)) levels.get(level).push(node);
+            if (node.children) node.children.forEach(c => getTreeLevels(c, level + 1, levels));
+            return levels;
+        }
+        
+        function getTierClass(tier) {
+            if (tier === 'unknown' || tier === 'deep' || tier === 'cycle') return 'tier-unknown';
+            if (tier <= 1) return 'tier-1'; if (tier === 2) return 'tier-2'; if (tier === 3) return 'tier-3';
+            if (tier === 4) return 'tier-4'; if (tier === 5) return 'tier-5'; if (tier <= 6) return 'tier-6';
+            if (tier <= 7) return 'tier-7'; if (tier <= 8) return 'tier-8'; if (tier <= 9) return 'tier-9';
+            if (tier <= 10) return 'tier-10'; if (tier <= 11) return 'tier-11'; if (tier <= 12) return 'tier-12';
+            if (tier <= 13) return 'tier-13'; if (tier <= 14) return 'tier-14';
+            return 'tier-15';
+        }
+        
+        function getTierTagClass(tier) {
+            if (tier <= 1) return 'tag-1'; if (tier <= 2) return 'tag-2';
+            if (tier <= 3) return 'tag-3'; if (tier <= 4) return 'tag-4';
+            return 'tag-5';
+        }
+        
+        function createItemCard(node, isTarget = false) {
+            const tierClass = isTarget ? 'tier-target' : getTierClass(node.tier);
+            const desc = getItemDescription(node.name);
+            let tagHtml = '';
+            if (!isTarget && node.tier && typeof node.tier === 'number') {
+                tagHtml = `<span class="tier-tag ${getTierTagClass(node.tier)}">T${node.tier}</span>`;
+            }
+            // Shorten long recipe text
+            let recipeText = '';
+            if (node.recipe && !node.isTier1 && !node.unknown) {
+                recipeText = node.recipe;
+                if (recipeText.length > 28) recipeText = recipeText.substring(0, 26) + '...';
+            }
+            return `<div class="item-card ${tierClass}" onclick="quickSearch('${node.name.replace(/'/g, "\\'")}')" title="${node.name}">
+                <div class="item-name">${node.name}</div>${tagHtml}
+                ${recipeText ? `<div class="item-recipe">🧪 ${recipeText}</div>` : ''}
+                ${node.isTier1 ? '<div class="item-recipe" style="color:#4caf50;">🌱 Base</div>' : ''}
+                ${desc ? `<div class="item-desc">${desc}</div>` : ''}
+                ${node.unknown ? '<div class="item-recipe" style="color:#f44336;">❓ Unknown</div>' : ''}
+            </div>`;
+        }
+        
+        function renderTreeView(node, isRoot = true) {
+            if (!node) return '';
+            let html = '';
+            if (isRoot) {
+                html = `<div class="tree-root">${createItemCard(node, true)}`;
+                if (node.children && node.children.length > 0 && !node.isTier1) {
+                    html += `<div class="tree-children">`;
+                    if (node.recipe) {
+                        let label = node.recipe;
+                        if (label.length > 35) label = label.substring(0, 33) + '...';
+                        html += `<span class="connector-label">🧬 ${label}</span>`;
+                    }
+                    node.children.forEach(c => html += renderTreeBranch(c));
+                    html += `</div>`;
+                }
+                html += `</div>`;
+            }
+            return html;
+        }
+        
+        function renderTreeBranch(node) {
+            if (!node) return '';
+            let html = `<div class="tree-branch">${createItemCard(node, false)}`;
+            if (node.children && node.children.length > 0 && !node.isTier1) {
+                html += `<div class="tree-children">`;
+                if (node.recipe) {
+                    let label = node.recipe;
+                    if (label.length > 30) label = label.substring(0, 28) + '...';
+                    html += `<span class="connector-label">🧬 ${label}</span>`;
+                }
+                node.children.forEach(c => html += renderTreeBranch(c));
+                html += `</div>`;
+            }
+            html += `</div>`;
+            return html;
+        }
+        
+        function renderCompactView(tree) {
+            const levels = getTreeLevels(tree);
+            let html = '';
+            const maxLevel = Math.max(...levels.keys());
+            levels.forEach((nodes, level) => {
+                const isTarget = level === 0;
+                const sampleNode = nodes[0];
+                const tierLabel = isTarget ? '🎯 TARGET' : sampleNode.isTier1 ? '🌱 TIER 1 — BASE' : `🔨 TIER ${sampleNode.tier}`;
+                const badgeClass = isTarget ? 'tier-target' : getTierClass(sampleNode.tier);
+                html += `<div class="tree-level"><div class="level-header"><span class="level-badge ${badgeClass}">${tierLabel}</span><span class="level-count">${nodes.length} item${nodes.length !== 1 ? 's' : ''}</span></div><div class="level-items">`;
+                nodes.forEach(n => html += createItemCard(n, isTarget));
+                html += `</div>${level < maxLevel ? '<div class="level-arrow">⬇ SPLICE TO MAKE ⬇</div>' : ''}</div>`;
+            });
+            return html;
+        }
+        
+        function renderListView(tree) {
+            const baseSeeds = getBaseSeeds(tree);
+            let html = '<div class="section"><h3>🎯 Target Item</h3><div class="items-grid">' + createItemCard(tree, true) + '</div></div>';
+            html += `<div class="section"><h3>🌱 Base Seeds Needed (${baseSeeds.size} total)</h3><div class="items-grid">`;
+            Array.from(baseSeeds).sort().forEach(s => html += createItemCard({name: s, isTier1: true, tier: 1}, false));
+            html += '</div></div>';
+            return html;
+        }
+        
+        function searchItems(query) {
+            const results = new Set(), lq = query.toLowerCase();
+            recipes.forEach((v, k) => { if (k.toLowerCase().includes(lq)) results.add(k); });
+            tier1Seeds.forEach(s => { if (s.toLowerCase().includes(lq)) results.add(s); });
+            return Array.from(results).sort((a, b) => {
+                if (a.toLowerCase().startsWith(lq) && !b.toLowerCase().startsWith(lq)) return -1;
+                if (!a.toLowerCase().startsWith(lq) && b.toLowerCase().startsWith(lq)) return 1;
+                return a.localeCompare(b);
+            });
+        }
+        
+        function updateSuggestions() {
+            const q = document.getElementById('searchInput').value.trim(), div = document.getElementById('suggestions');
+            if (q.length < 2) { div.innerHTML = ''; return; }
+            div.innerHTML = searchItems(q).slice(0, 20).map(i => `<span class="suggestion-chip" onclick="quickSearch('${i.replace(/'/g, "\\'")}')">${i}</span>`).join('');
+        }
+        
+        function quickSearch(name) { document.getElementById('searchInput').value = name; document.getElementById('suggestions').innerHTML = ''; generateFlowchart(); }
+        
+        function setView(view) {
+            currentView = view;
+            document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.view-btn').forEach(b => { if (b.textContent.toLowerCase().includes(view.slice(0,4))) b.classList.add('active'); });
+            // Show/hide zoom controls
+            document.getElementById('zoomControls').style.display = view === 'tree' ? 'flex' : 'none';
+            if (document.getElementById('searchInput').value.trim()) generateFlowchart();
+        }
+        
+        function generateFlowchart() {
+            const input = document.getElementById('searchInput'), flowchart = document.getElementById('flowchart'), stats = document.getElementById('stats');
+            const itemName = input.value.trim();
+            if (!itemName) { flowchart.innerHTML = '<div class="error-message">⚠️ Please enter a seed name!</div>'; stats.innerHTML = ''; return; }
+            let searchName = itemName;
+            if (!recipes.has(itemName) && !tier1Seeds.has(itemName)) {
+                const results = searchItems(itemName);
+                if (results.length > 0) searchName = results[0];
+                else { flowchart.innerHTML = `<div class="error-message">❌ "${itemName}" not found!</div>`; stats.innerHTML = ''; return; }
+            }
+            flowchart.innerHTML = '<div style="text-align:center;color:var(--gold);padding:30px;">🔄 Generating...</div>';
+            setTimeout(() => {
+                try {
+                    const tree = buildTree(searchName), baseSeeds = getBaseSeeds(tree);
+                    flowchart.classList.remove('tree-view', 'compact-view', 'list-view');
+                    flowchart.classList.add(`${currentView}-view`);
+                    
+                    // Reset zoom on new search
+                    currentZoom = 1;
+                    
+                    let html = currentView === 'tree' ? `<div class="tree-container" style="transform:scale(1)">${renderTreeView(tree)}</div>` : currentView === 'compact' ? `<div class="tree-container">${renderCompactView(tree)}</div>` : renderListView(tree);
+                    flowchart.innerHTML = html;
+                    
+                    // Update zoom display
+                    document.getElementById('zoomControls').style.display = currentView === 'tree' ? 'flex' : 'none';
+                    const zoomLevel = document.getElementById('zoomLevel');
+                    if (zoomLevel) zoomLevel.textContent = '100%';
+                    
+                    const desc = getItemDescription(searchName);
+                    stats.innerHTML = `🎯 <strong style="color:#ffd700;">${searchName}</strong> • 🌱 <strong style="color:#4caf50;">${baseSeeds.size}</strong> base seeds`;
+                    if (desc) stats.innerHTML += `<br>📝 "${desc}"`;
+                    if (searchName !== itemName) stats.innerHTML += `<br>💡 Closest match: "${searchName}"`;
+                } catch (e) { flowchart.innerHTML = `<div class="error-message">Error: ${e.message}</div>`; }
+            }, 60);
+        }
+        
+        function clearFlowchart() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('suggestions').innerHTML = '';
+            document.getElementById('zoomControls').style.display = 'none';
+            currentZoom = 1;
+            document.getElementById('flowchart').innerHTML = `<div class="empty-state"><div style="font-size:50px;margin-bottom:15px;">🔮</div><h3>Ready to Splice!</h3><p>Search for any item to see its complete crafting tree</p><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;"><span class="suggestion-chip" onclick="quickSearch('Dragon Gate')">🐉 Dragon Gate</span><span class="suggestion-chip" onclick="quickSearch('Rainbow Wings')">🦋 Rainbow Wings</span><span class="suggestion-chip" onclick="quickSearch('Mini Mammoth Leash')">🦣 Mini Mammoth</span><span class="suggestion-chip" onclick="quickSearch('Diamond Ring')">💍 Diamond Ring</span><span class="suggestion-chip" onclick="quickSearch('Golden Block')">✨ Golden Block</span></div></div>`;
+            document.getElementById('stats').innerHTML = '';
+            document.getElementById('flowchart').classList.remove('tree-view', 'compact-view', 'list-view');
+        }
+        
+        document.getElementById('searchInput').addEventListener('input', updateSuggestions);
+        document.getElementById('searchInput').addEventListener('keypress', e => { if (e.key === 'Enter') generateFlowchart(); });
+        
+        console.log('✅ Ready with zoom controls!');
+    </script>
+</body>
+</html>
