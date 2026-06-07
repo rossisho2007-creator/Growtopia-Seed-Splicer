@@ -23,3 +23,6 @@ An interactive tool to visualize seed splicing recipes in Growtopia.
 
 ## Data Source
 Recipes sourced from the Growtopia Wiki.
+
+## Live Demo
+https://github.com/rossisho2007-creator/Growtopia-Seed-Splicer.git
