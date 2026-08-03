@@ -3,65 +3,74 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Growtopia Seed Splicing Flowchart</title>
+    <title>Growtopia Seed Splicer</title>
     <style>
         :root {
-            --bg-primary: #1a1a2e;
-            --bg-secondary: #16213e;
-            --bg-card: #1f2b47;
-            --bg-card-hover: #253355;
-            --text-primary: #ffffff;
-            --text-secondary: #c8d6e5;
-            --text-muted: #8395a7;
+            /* Growtopia-inspired palette: grass green, soil brown, sky blue, gem gold */
+            --bg-primary: #100c08;
+            --bg-secondary: #1c150d;
+            --bg-card: #241a11;
+            --bg-card-hover: #302315;
+            --text-primary: #f5ecd9;
+            --text-secondary: #cdb997;
+            --text-muted: #8f7c60;
             --gold: #ffd700;
-            --gold-light: #ffed4a;
-            --tier1: #4caf50;
-            --tier2: #42a5f5;
-            --tier3: #ab47bc;
-            --tier4: #ff9800;
-            --tier5: #ef5350;
-            --tier6: #26c6da;
-            --tier7: #ec407a;
-            --tier8: #5c6bc0;
-            --tier9: #ff7043;
-            --tier10: #26a69a;
-            --tier11: #7e57c2;
-            --tier12: #ffca28;
-            --tier13: #8d6e63;
-            --tier14: #78909c;
+            --gold-light: #ffe98a;
+            --grass: #6cbf3c;
+            --grass-dark: #3f7d24;
+            --grass-light: #9be36c;
+            --sky: #55a6d8;
+            --wood: #8b5e34;
+            --wood-dark: #5c3d1f;
+            --tier1: #6cbf3c;
+            --tier2: #4a9fd8;
+            --tier3: #a97c50;
+            --tier4: #e0a72e;
+            --tier5: #d9534f;
+            --tier6: #4fb8af;
+            --tier7: #c76bc7;
+            --tier8: #8893a8;
+            --tier9: #e07b39;
+            --tier10: #3f9142;
+            --tier11: #8367c7;
+            --tier12: #f0c419;
+            --tier13: #a1785c;
+            --tier14: #6f8a94;
             --tier15: #9ccc65;
-            --border-subtle: rgba(255, 255, 255, 0.08);
-            --border-medium: rgba(255, 255, 255, 0.15);
+            --border-subtle: rgba(255, 224, 168, 0.09);
+            --border-medium: rgba(255, 224, 168, 0.2);
         }
-        
+
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
         }
-        
+
         body {
             font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-            background: linear-gradient(160deg, #0f0c29, #1a1a2e, #16213e);
+            background:
+                radial-gradient(ellipse at top, rgba(108, 191, 60, 0.10), transparent 55%),
+                linear-gradient(160deg, #0d0b07, #14100a, #191108);
             background-attachment: fixed;
             padding: 15px;
             min-height: 100vh;
             color: var(--text-primary);
         }
-        
+
         .container {
-            max-width: 100%;
+            max-width: 1300px;
             margin: 0 auto;
         }
-        
+
         .header {
             text-align: center;
-            margin-bottom: 15px;
+            margin-bottom: 14px;
         }
-        
+
         h1 {
             font-size: 2.2em;
-            background: linear-gradient(135deg, #ffd700, #ffaa00, #ffd700);
+            background: linear-gradient(135deg, #9be36c, #ffd700, #9be36c);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
@@ -69,21 +78,55 @@
             font-weight: 900;
             letter-spacing: 1px;
         }
-        
+
         .subtitle {
             color: var(--text-muted);
             font-size: 0.9em;
         }
-        
-        .search-area {
+
+        /* ============ MAIN TABS ============ */
+        .main-tabs {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+
+        .main-tab-btn {
+            padding: 11px 24px;
+            background: linear-gradient(180deg, var(--bg-card), var(--bg-secondary));
+            border: 2px solid var(--border-medium);
+            color: var(--text-secondary);
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+            transition: all 0.25s;
+        }
+
+        .main-tab-btn:hover { border-color: var(--grass-light); color: var(--grass-light); }
+
+        .main-tab-btn.active {
+            background: linear-gradient(180deg, rgba(108, 191, 60, 0.22), rgba(108, 191, 60, 0.08));
+            border-color: var(--grass);
+            color: var(--grass-light);
+            box-shadow: 0 0 16px rgba(108, 191, 60, 0.25);
+        }
+
+        .tab-panel { display: none; }
+        .tab-panel.active { display: block; }
+
+        .panel-card {
             background: var(--bg-secondary);
             border-radius: 12px;
             padding: 16px;
             margin-bottom: 15px;
             border: 1px solid var(--border-subtle);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
         }
-        
+
         .search-box {
             display: flex;
             gap: 8px;
@@ -91,7 +134,7 @@
             justify-content: center;
             align-items: center;
         }
-        
+
         input {
             flex: 1;
             min-width: 250px;
@@ -104,15 +147,15 @@
             font-weight: 500;
             transition: all 0.3s;
         }
-        
+
         input:focus {
             outline: none;
-            border-color: var(--gold);
-            box-shadow: 0 0 20px rgba(255, 215, 0, 0.12);
+            border-color: var(--grass);
+            box-shadow: 0 0 20px rgba(108, 191, 60, 0.18);
         }
-        
+
         input::placeholder { color: var(--text-muted); }
-        
+
         .btn {
             padding: 12px 20px;
             font-size: 13px;
@@ -125,29 +168,29 @@
             letter-spacing: 0.5px;
             text-transform: uppercase;
         }
-        
+
         .btn-search {
-            background: linear-gradient(135deg, #ffd700, #ffaa00);
-            color: #1a1a2e;
-            box-shadow: 0 3px 12px rgba(255, 215, 0, 0.2);
+            background: linear-gradient(135deg, var(--grass-light), var(--grass-dark));
+            color: #10230a;
+            box-shadow: 0 3px 12px rgba(108, 191, 60, 0.3);
         }
-        
+
         .btn-search:hover {
             transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(255, 215, 0, 0.35);
+            box-shadow: 0 6px 20px rgba(108, 191, 60, 0.45);
         }
-        
+
         .btn-clear {
             background: transparent;
-            color: #ff6b6b;
-            border: 2px solid #ff6b6b;
+            color: #ff8a7a;
+            border: 2px solid #ff8a7a;
         }
-        
+
         .btn-clear:hover {
-            background: rgba(255, 107, 107, 0.1);
+            background: rgba(255, 138, 122, 0.1);
             transform: translateY(-2px);
         }
-        
+
         .view-toggle {
             display: flex;
             gap: 6px;
@@ -155,10 +198,10 @@
             margin-top: 14px;
             flex-wrap: wrap;
         }
-        
+
         .view-btn {
             padding: 7px 14px;
-            background: rgba(255, 255, 255, 0.04);
+            background: rgba(255, 255, 255, 0.03);
             border: 2px solid var(--border-medium);
             color: var(--text-secondary);
             border-radius: 8px;
@@ -167,15 +210,15 @@
             transition: all 0.3s;
             font-weight: 600;
         }
-        
+
         .view-btn:hover { border-color: var(--gold); color: var(--gold); }
-        
+
         .view-btn.active {
             background: rgba(255, 215, 0, 0.12);
             border-color: var(--gold);
             color: var(--gold);
         }
-        
+
         .suggestions {
             margin-top: 10px;
             display: flex;
@@ -186,9 +229,9 @@
             overflow-y: auto;
             padding: 5px 0;
         }
-        
+
         .suggestion-chip {
-            background: rgba(255, 255, 255, 0.06);
+            background: rgba(255, 255, 255, 0.05);
             padding: 5px 12px;
             border-radius: 16px;
             font-size: 11px;
@@ -197,13 +240,13 @@
             color: var(--text-secondary);
             border: 1px solid transparent;
         }
-        
+
         .suggestion-chip:hover {
-            background: rgba(255, 215, 0, 0.15);
-            color: var(--gold);
-            border-color: var(--gold);
+            background: rgba(108, 191, 60, 0.16);
+            color: var(--grass-light);
+            border-color: var(--grass);
         }
-        
+
         /* ============ ZOOM CONTROLS ============ */
         .zoom-controls {
             display: flex;
@@ -213,12 +256,12 @@
             flex-wrap: wrap;
             align-items: center;
         }
-        
+
         .zoom-btn {
             padding: 6px 14px;
             font-size: 14px;
             font-weight: 700;
-            background: rgba(255, 255, 255, 0.06);
+            background: rgba(255, 255, 255, 0.05);
             border: 2px solid var(--border-medium);
             color: var(--text-secondary);
             border-radius: 8px;
@@ -226,13 +269,13 @@
             transition: all 0.3s;
             white-space: nowrap;
         }
-        
+
         .zoom-btn:hover {
             border-color: var(--gold);
             color: var(--gold);
             background: rgba(255, 215, 0, 0.1);
         }
-        
+
         .zoom-level {
             color: var(--gold);
             font-weight: 700;
@@ -240,38 +283,25 @@
             min-width: 55px;
             text-align: center;
         }
-        
-        .flowchart-wrapper {
-            position: relative;
-        }
-        
+
+        .flowchart-wrapper { position: relative; }
+
         .flowchart {
             background: var(--bg-secondary);
             border-radius: 12px;
             padding: 20px;
             min-height: 350px;
             overflow: auto;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
             border: 1px solid var(--border-subtle);
             transition: all 0.3s;
         }
-        
-        .flowchart::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
-        }
-        
-        .flowchart::-webkit-scrollbar-track {
-            background: var(--bg-primary);
-            border-radius: 6px;
-        }
-        
-        .flowchart::-webkit-scrollbar-thumb {
-            background: var(--border-medium);
-            border-radius: 6px;
-        }
-        
-        /* ============ ZOOMABLE TREE VIEW ============ */
+
+        .flowchart::-webkit-scrollbar { width: 8px; height: 8px; }
+        .flowchart::-webkit-scrollbar-track { background: var(--bg-primary); border-radius: 6px; }
+        .flowchart::-webkit-scrollbar-thumb { background: var(--border-medium); border-radius: 6px; }
+
+        /* ============ FAMILY TREE VIEW ============ */
         .tree-view .tree-container {
             display: flex;
             flex-direction: column;
@@ -281,31 +311,22 @@
             transform-origin: top center;
             transition: transform 0.3s ease;
         }
-        
-        .tree-view .tree-root {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-        
-        .tree-view .tree-branch {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            margin: 0;
-        }
-        
+
+        .tree-view .tree-root { display: flex; flex-direction: column; align-items: center; }
+
+        .tree-view .tree-branch { display: flex; flex-direction: column; align-items: center; margin: 0; }
+
         .tree-view .tree-children {
             display: flex;
-            gap: 10px;
+            gap: 14px;
             justify-content: center;
             align-items: flex-start;
             flex-wrap: nowrap;
-            margin-top: 12px;
-            padding-top: 12px;
+            margin-top: 14px;
+            padding-top: 14px;
             position: relative;
         }
-        
+
         .tree-view .tree-children::before {
             content: '';
             position: absolute;
@@ -313,10 +334,10 @@
             left: 50%;
             transform: translateX(-50%);
             width: 1.5px;
-            height: 12px;
-            background: linear-gradient(to bottom, rgba(255,215,0,0.5), transparent);
+            height: 14px;
+            background: linear-gradient(to bottom, rgba(108,191,60,0.6), transparent);
         }
-        
+
         .tree-view .tree-children::after {
             content: '';
             position: absolute;
@@ -324,29 +345,40 @@
             left: 8%;
             right: 8%;
             height: 1.5px;
-            background: linear-gradient(to right, transparent, rgba(255,215,0,0.35), transparent);
+            background: linear-gradient(to right, transparent, rgba(108,191,60,0.4), transparent);
         }
-        
+
         .tree-view .connector-label {
             position: absolute;
-            top: -10px;
+            top: -11px;
             left: 50%;
             transform: translateX(-50%);
             background: var(--bg-secondary);
             padding: 2px 8px;
             border-radius: 6px;
             font-size: 9px;
-            color: var(--gold);
+            color: var(--grass-light);
             font-weight: 700;
             white-space: nowrap;
-            border: 1px solid rgba(255, 215, 0, 0.2);
+            border: 1px solid rgba(108, 191, 60, 0.3);
             z-index: 2;
             max-width: 95%;
             overflow: hidden;
             text-overflow: ellipsis;
         }
-        
-        /* ============ COMPACT LEVEL VIEW ============ */
+
+        .tree-view .ref-chip {
+            font-size: 8px;
+            color: var(--gold);
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.35);
+            padding: 1px 6px;
+            border-radius: 5px;
+            font-weight: 700;
+            margin-top: 2px;
+        }
+
+        /* ============ PIPELINE (TIER-GROUPED) VIEW ============ */
         .compact-view .tree-container {
             display: flex;
             flex-direction: column;
@@ -354,7 +386,7 @@
             gap: 10px;
             padding: 5px;
         }
-        
+
         .compact-view .tree-level {
             background: rgba(255, 255, 255, 0.02);
             border-radius: 10px;
@@ -364,7 +396,7 @@
             max-width: 1100px;
             text-align: center;
         }
-        
+
         .compact-view .level-header {
             display: flex;
             align-items: center;
@@ -375,8 +407,8 @@
             border-bottom: 1px solid var(--border-subtle);
             flex-wrap: wrap;
         }
-        
-        .compact-view .level-badge {
+
+        .level-badge {
             padding: 5px 16px;
             border-radius: 20px;
             font-weight: 900;
@@ -385,59 +417,56 @@
             text-transform: uppercase;
             white-space: nowrap;
         }
-        
-        .compact-view .level-badge.tier-target { 
-            background: linear-gradient(135deg, #ffd700, #ffaa00); 
+
+        .level-badge.tier-target {
+            background: linear-gradient(135deg, #ffd700, #ffaa00);
             color: #1a1a2e;
             animation: glowBadge 2.5s ease-in-out infinite alternate;
         }
-        
+
         @keyframes glowBadge {
             0% { box-shadow: 0 0 8px rgba(255, 215, 0, 0.3); }
             100% { box-shadow: 0 0 20px rgba(255, 215, 0, 0.6); }
         }
-        
-        .compact-view .level-badge.tier-1 { background: var(--tier1); color: white; }
-        .compact-view .level-badge.tier-2 { background: var(--tier2); color: white; }
-        .compact-view .level-badge.tier-3 { background: var(--tier3); color: white; }
-        .compact-view .level-badge.tier-4 { background: var(--tier4); color: white; }
-        .compact-view .level-badge.tier-5 { background: var(--tier5); color: white; }
-        .compact-view .level-badge.tier-6 { background: var(--tier6); color: white; }
-        .compact-view .level-badge.tier-7 { background: var(--tier7); color: white; }
-        .compact-view .level-badge.tier-8 { background: var(--tier8); color: white; }
-        .compact-view .level-badge.tier-9 { background: var(--tier9); color: white; }
-        .compact-view .level-badge.tier-10 { background: var(--tier10); color: white; }
-        .compact-view .level-badge.tier-11 { background: var(--tier11); color: white; }
-        .compact-view .level-badge.tier-12 { background: var(--tier12); color: #1a1a2e; }
-        .compact-view .level-badge.tier-13 { background: var(--tier13); color: white; }
-        .compact-view .level-badge.tier-14 { background: var(--tier14); color: white; }
-        .compact-view .level-badge.tier-15 { background: var(--tier15); color: #1a1a2e; }
-        
-        .compact-view .level-count {
-            color: var(--text-muted);
-            font-size: 10px;
-            font-weight: 600;
-        }
-        
+
+        .level-badge.tier-1 { background: var(--tier1); color: #10230a; }
+        .level-badge.tier-2 { background: var(--tier2); color: white; }
+        .level-badge.tier-3 { background: var(--tier3); color: white; }
+        .level-badge.tier-4 { background: var(--tier4); color: #1a1a2e; }
+        .level-badge.tier-5 { background: var(--tier5); color: white; }
+        .level-badge.tier-6 { background: var(--tier6); color: white; }
+        .level-badge.tier-7 { background: var(--tier7); color: white; }
+        .level-badge.tier-8 { background: var(--tier8); color: white; }
+        .level-badge.tier-9 { background: var(--tier9); color: white; }
+        .level-badge.tier-10 { background: var(--tier10); color: white; }
+        .level-badge.tier-11 { background: var(--tier11); color: white; }
+        .level-badge.tier-12 { background: var(--tier12); color: #1a1a2e; }
+        .level-badge.tier-13 { background: var(--tier13); color: white; }
+        .level-badge.tier-14 { background: var(--tier14); color: white; }
+        .level-badge.tier-15 { background: var(--tier15); color: #1a1a2e; }
+        .level-badge.tier-unknown { background: #7a4a4a; color: white; }
+
+        .level-count { color: var(--text-muted); font-size: 10px; font-weight: 600; }
+
         .compact-view .level-items {
             display: flex;
             flex-wrap: wrap;
             gap: 8px;
             justify-content: center;
         }
-        
+
         .compact-view .level-arrow {
             text-align: center;
-            color: var(--gold);
+            color: var(--grass-light);
             font-size: 14px;
             font-weight: bold;
             letter-spacing: 2px;
             padding: 3px 0;
         }
-        
-        /* ============ ITEM CARDS (Fixed overflow) ============ */
+
+        /* ============ ITEM CARDS ============ */
         .item-card {
-            background: var(--bg-card);
+            background: linear-gradient(180deg, var(--bg-card), var(--bg-secondary));
             border: 2px solid var(--border-subtle);
             border-radius: 8px;
             padding: 7px 10px;
@@ -446,26 +475,28 @@
             gap: 3px;
             font-weight: 600;
             color: var(--text-primary);
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
             transition: all 0.25s;
             cursor: pointer;
             text-align: center;
-            min-width: 90px;
+            min-width: 92px;
             max-width: 180px;
             width: fit-content;
             word-wrap: break-word;
             overflow-wrap: break-word;
             hyphens: auto;
         }
-        
+
         .item-card:hover {
             transform: translateY(-2px);
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
-            border-color: var(--gold);
-            background: var(--bg-card-hover);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+            border-color: var(--grass);
+            background: linear-gradient(180deg, var(--bg-card-hover), var(--bg-card));
             z-index: 10;
         }
-        
+
+        .item-card .item-icon { font-size: 20px; line-height: 1; }
+
         .item-card .item-name {
             font-weight: 700;
             font-size: 11px;
@@ -475,7 +506,7 @@
             overflow-wrap: break-word;
             max-width: 160px;
         }
-        
+
         .item-card .item-recipe {
             font-size: 9px;
             color: var(--text-muted);
@@ -488,40 +519,37 @@
             text-overflow: ellipsis;
             max-width: 160px;
         }
-        
+
         .item-card .item-desc {
             font-size: 8px;
             color: var(--text-muted);
             font-weight: 400;
             font-style: italic;
-            line-height: 1.2;
+            line-height: 1.25;
             word-wrap: break-word;
             max-width: 160px;
         }
-        
+
         /* Target item */
         .item-card.tier-target {
-            background: linear-gradient(135deg, rgba(255, 215, 0, 0.12), rgba(255, 170, 0, 0.1));
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.14), rgba(255, 170, 0, 0.1));
             border-color: var(--gold);
             border-width: 2.5px;
-            box-shadow: 0 0 20px rgba(255, 215, 0, 0.18);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
             animation: glow 2.5s ease-in-out infinite alternate;
-            min-width: 110px;
+            min-width: 112px;
             max-width: 220px;
             padding: 10px 14px;
         }
-        
-        .item-card.tier-target .item-name {
-            font-size: 14px;
-            color: var(--gold-light);
-            max-width: 200px;
-        }
-        
+
+        .item-card.tier-target .item-icon { font-size: 26px; }
+        .item-card.tier-target .item-name { font-size: 14px; color: var(--gold-light); max-width: 200px; }
+
         @keyframes glow {
             0% { box-shadow: 0 0 10px rgba(255, 215, 0, 0.15); }
-            100% { box-shadow: 0 0 25px rgba(255, 215, 0, 0.35); }
+            100% { box-shadow: 0 0 25px rgba(255, 215, 0, 0.38); }
         }
-        
+
         /* Tier color left borders */
         .item-card.tier-1 { border-left: 3px solid var(--tier1); }
         .item-card.tier-2 { border-left: 3px solid var(--tier2); }
@@ -538,8 +566,8 @@
         .item-card.tier-13 { border-left: 3px solid var(--tier13); }
         .item-card.tier-14 { border-left: 3px solid var(--tier14); }
         .item-card.tier-15 { border-left: 3px solid var(--tier15); }
-        .item-card.tier-unknown { border-left: 3px solid #f44336; opacity: 0.6; }
-        
+        .item-card.tier-unknown { border-left: 3px solid #f44336; opacity: 0.65; }
+
         .item-card .tier-tag {
             display: inline-block;
             padding: 1px 5px;
@@ -548,14 +576,21 @@
             font-weight: 800;
             letter-spacing: 0.3px;
             align-self: center;
+            color: white;
         }
-        
-        .item-card .tier-tag.tag-1 { background: var(--tier1); color: white; }
-        .item-card .tier-tag.tag-2 { background: var(--tier2); color: white; }
-        .item-card .tier-tag.tag-3 { background: var(--tier3); color: white; }
-        .item-card .tier-tag.tag-4 { background: var(--tier4); color: white; }
-        .item-card .tier-tag.tag-5 { background: var(--tier5); color: white; }
-        
+
+        .item-card .tier-tag.tag-t1 { background: var(--tier1); color: #10230a; }
+        .item-card .tier-tag.tag-t2 { background: var(--tier2); }
+        .item-card .tier-tag.tag-t3 { background: var(--tier3); }
+        .item-card .tier-tag.tag-t4 { background: var(--tier4); color: #1a1a2e; }
+        .item-card .tier-tag.tag-t5 { background: var(--tier5); }
+        .item-card .tier-tag.tag-t6 { background: var(--tier6); }
+        .item-card .tier-tag.tag-t7 { background: var(--tier7); }
+        .item-card .tier-tag.tag-t8 { background: var(--tier8); }
+        .item-card .tier-tag.tag-t9 { background: var(--tier9); }
+        .item-card .tier-tag.tag-t10 { background: var(--tier10); }
+        .item-card .tier-tag.tag-thigh { background: var(--gold); color: #1a1a2e; }
+
         /* ============ LIST VIEW ============ */
         .list-view .section {
             background: rgba(255, 255, 255, 0.02);
@@ -564,21 +599,11 @@
             margin-bottom: 10px;
             border: 1px solid var(--border-subtle);
         }
-        
-        .list-view .section h3 {
-            color: var(--gold);
-            margin-bottom: 10px;
-            font-size: 14px;
-            text-align: center;
-        }
-        
-        .list-view .items-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            justify-content: center;
-        }
-        
+
+        .list-view .section h3 { color: var(--grass-light); margin-bottom: 10px; font-size: 14px; text-align: center; }
+
+        .items-grid { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+
         /* Legend & Stats */
         .legend {
             margin-top: 12px;
@@ -593,21 +618,10 @@
             color: var(--text-secondary);
             border: 1px solid var(--border-subtle);
         }
-        
-        .legend-item {
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            font-weight: 600;
-        }
-        
-        .legend-dot {
-            width: 10px;
-            height: 10px;
-            border-radius: 2px;
-            flex-shrink: 0;
-        }
-        
+
+        .legend-item { display: flex; align-items: center; gap: 4px; font-weight: 600; }
+        .legend-dot { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+
         .stats {
             text-align: center;
             color: var(--text-muted);
@@ -619,38 +633,113 @@
             border: 1px solid var(--border-subtle);
             font-weight: 500;
         }
-        
-        .error-message {
-            color: #ff6b6b;
-            text-align: center;
-            padding: 30px;
-            font-size: 14px;
-            font-weight: 600;
-        }
-        
-        .empty-state {
-            text-align: center;
-            padding: 40px 15px;
-        }
-        
-        .empty-state h3 { color: var(--gold); margin-bottom: 8px; font-size: 1.2em; }
+
+        .error-message { color: #ff8a7a; text-align: center; padding: 30px; font-size: 14px; font-weight: 600; }
+
+        .empty-state { text-align: center; padding: 40px 15px; }
+        .empty-state h3 { color: var(--grass-light); margin-bottom: 8px; font-size: 1.2em; }
         .empty-state p { color: var(--text-muted); margin-bottom: 15px; font-size: 13px; }
-        
-        /* Zoom hint */
-        .zoom-hint {
-            font-size: 10px;
+
+        .zoom-hint { font-size: 10px; color: var(--text-muted); text-align: center; margin-top: 5px; }
+
+        .info-note {
+            font-size: 11px;
             color: var(--text-muted);
             text-align: center;
-            margin-top: 5px;
+            margin-top: 8px;
+            background: rgba(255, 215, 0, 0.06);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: 8px;
+            padding: 6px 10px;
         }
-        
+
+        /* ============ TIER BROWSER TAB ============ */
+        .browser-toolbar {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .browser-jump {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 12px;
+        }
+
+        .jump-chip {
+            padding: 4px 10px;
+            border-radius: 14px;
+            font-size: 10px;
+            font-weight: 800;
+            cursor: pointer;
+            border: 1px solid var(--border-medium);
+            color: var(--text-secondary);
+            background: rgba(255,255,255,0.03);
+            transition: all 0.2s;
+        }
+
+        .jump-chip:hover { border-color: var(--grass); color: var(--grass-light); }
+
+        .tier-section {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            border: 1px solid var(--border-subtle);
+            margin-bottom: 10px;
+            overflow: hidden;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+            scroll-margin-top: 12px;
+        }
+
+        .tier-section summary {
+            list-style: none;
+            cursor: pointer;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            user-select: none;
+        }
+
+        .tier-section summary::-webkit-details-marker { display: none; }
+
+        .tier-section summary .caret {
+            color: var(--text-muted);
+            font-size: 11px;
+            transition: transform 0.2s;
+        }
+
+        .tier-section[open] summary .caret { transform: rotate(90deg); }
+
+        .tier-section .tier-body {
+            padding: 4px 16px 16px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .no-results {
+            text-align: center;
+            color: var(--text-muted);
+            padding: 30px;
+            font-size: 13px;
+        }
+
         @media (max-width: 768px) {
             h1 { font-size: 1.6em; }
-            .item-card { font-size: 10px; padding: 5px 7px; min-width: 75px; max-width: 140px; }
+            .item-card { font-size: 10px; padding: 5px 7px; min-width: 78px; max-width: 140px; }
             .item-card .item-name { font-size: 10px; max-width: 120px; }
-            .item-card.tier-target { min-width: 90px; max-width: 180px; padding: 7px 10px; }
+            .item-card.tier-target { min-width: 92px; max-width: 180px; padding: 7px 10px; }
             .item-card.tier-target .item-name { font-size: 12px; max-width: 160px; }
-            .tree-view .tree-children { gap: 6px; }
+            .tree-view .tree-children { gap: 8px; }
+            .main-tab-btn { padding: 9px 16px; font-size: 12px; }
         }
     </style>
 </head>
@@ -658,67 +747,87 @@
     <div class="container">
         <div class="header">
             <h1>🌱 Growtopia Seed Splicer 🌿</h1>
-            <div class="subtitle">Complete Splicing Flowchart • Tier Labels • Color Coded</div>
+            <div class="subtitle">Splice Finder • Tier Browser • Full Progression Pipelines</div>
         </div>
-        
-        <div class="search-area">
-            <div class="search-box">
-                <input type="text" id="searchInput" placeholder="🔍 Search any seed... (e.g., Dragon Gate, Rainbow Wings)" autocomplete="off">
-                <button onclick="generateFlowchart()" class="btn btn-search">🔍 Generate</button>
-                <button onclick="clearFlowchart()" class="btn btn-clear">✕ Clear</button>
+
+        <div class="main-tabs">
+            <button class="main-tab-btn active" id="tabBtnSplicer" onclick="setMainTab('splicer')">🔍 Splice Finder</button>
+            <button class="main-tab-btn" id="tabBtnBrowser" onclick="setMainTab('browser')">📚 Tier Browser</button>
+        </div>
+
+        <!-- ============ SPLICE FINDER TAB ============ -->
+        <div class="tab-panel active" id="panelSplicer">
+            <div class="panel-card">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="🔍 Search any seed... (e.g., Dragon Gate, Rainbow Wings)" autocomplete="off">
+                    <button onclick="generateFlowchart()" class="btn btn-search">🔍 Generate</button>
+                    <button onclick="clearFlowchart()" class="btn btn-clear">✕ Clear</button>
+                </div>
+                <div class="view-toggle">
+                    <button class="view-btn active" data-view="compact" onclick="setView('compact')">🪜 Pipeline View</button>
+                    <button class="view-btn" data-view="tree" onclick="setView('tree')">🌳 Family Tree</button>
+                    <button class="view-btn" data-view="list" onclick="setView('list')">🌱 Base Seeds</button>
+                </div>
+                <div class="suggestions" id="suggestions"></div>
             </div>
-            <div class="view-toggle">
-                <button class="view-btn active" onclick="setView('tree')">🌳 Tree View</button>
-                <button class="view-btn" onclick="setView('compact')">📊 Compact View</button>
-                <button class="view-btn" onclick="setView('list')">📋 Base Seeds List</button>
+
+            <div class="zoom-controls" id="zoomControls" style="display:none;">
+                <button class="zoom-btn" onclick="zoomTree(-0.15)" title="Zoom Out">🔍−</button>
+                <span class="zoom-level" id="zoomLevel">100%</span>
+                <button class="zoom-btn" onclick="zoomTree(0.15)" title="Zoom In">🔍+</button>
+                <button class="zoom-btn" onclick="resetZoom()" title="Reset Zoom">↺ Reset</button>
+                <span class="zoom-hint">Tip: Use Ctrl+Scroll to zoom too!</span>
             </div>
-            <div class="suggestions" id="suggestions"></div>
-        </div>
-        
-        <!-- ZOOM CONTROLS -->
-        <div class="zoom-controls" id="zoomControls" style="display:none;">
-            <button class="zoom-btn" onclick="zoomTree(-0.15)" title="Zoom Out">🔍−</button>
-            <span class="zoom-level" id="zoomLevel">100%</span>
-            <button class="zoom-btn" onclick="zoomTree(0.15)" title="Zoom In">🔍+</button>
-            <button class="zoom-btn" onclick="resetZoom()" title="Reset Zoom">↺ Reset</button>
-            <span class="zoom-hint">Tip: Use Ctrl+Scroll to zoom too!</span>
-        </div>
-        
-        <div class="flowchart-wrapper">
-            <div class="flowchart" id="flowchart">
-                <div class="empty-state">
-                    <div style="font-size: 50px; margin-bottom: 15px;">🔮</div>
-                    <h3>Ready to Splice!</h3>
-                    <p>Search for any item to see its complete crafting tree</p>
-                    <div style="display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;">
-                        <span class="suggestion-chip" onclick="quickSearch('Dragon Gate')">🐉 Dragon Gate</span>
-                        <span class="suggestion-chip" onclick="quickSearch('Rainbow Wings')">🦋 Rainbow Wings</span>
-                        <span class="suggestion-chip" onclick="quickSearch('Mini Mammoth Leash')">🦣 Mini Mammoth</span>
-                        <span class="suggestion-chip" onclick="quickSearch('Diamond Ring')">💍 Diamond Ring</span>
-                        <span class="suggestion-chip" onclick="quickSearch('Golden Block')">✨ Golden Block</span>
-                        <span class="suggestion-chip" onclick="quickSearch('Disco Ball')">🪩 Disco Ball</span>
+
+            <div class="flowchart-wrapper">
+                <div class="flowchart" id="flowchart">
+                    <div class="empty-state">
+                        <div style="font-size: 50px; margin-bottom: 15px;">🔮</div>
+                        <h3>Ready to Splice!</h3>
+                        <p>Search for any item to see its complete crafting pipeline</p>
+                        <div style="display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;">
+                            <span class="suggestion-chip" onclick="quickSearch('Dragon Gate')">🐉 Dragon Gate</span>
+                            <span class="suggestion-chip" onclick="quickSearch('Rainbow Wings')">🌈 Rainbow Wings</span>
+                            <span class="suggestion-chip" onclick="quickSearch('Mini Mammoth Leash')">🦣 Mini Mammoth</span>
+                            <span class="suggestion-chip" onclick="quickSearch('Diamond Ring')">💍 Diamond Ring</span>
+                            <span class="suggestion-chip" onclick="quickSearch('Golden Block')">🪙 Golden Block</span>
+                            <span class="suggestion-chip" onclick="quickSearch('Disco Ball')">🪩 Disco Ball</span>
+                        </div>
                     </div>
                 </div>
             </div>
+
+            <div class="legend">
+                <div class="legend-item"><span class="legend-dot" style="background: var(--tier1);"></span> T1 Base</div>
+                <div class="legend-item"><span class="legend-dot" style="background: var(--tier2);"></span> T2</div>
+                <div class="legend-item"><span class="legend-dot" style="background: var(--tier3);"></span> T3</div>
+                <div class="legend-item"><span class="legend-dot" style="background: var(--tier4);"></span> T4</div>
+                <div class="legend-item"><span class="legend-dot" style="background: var(--tier5);"></span> T5</div>
+                <div class="legend-item"><span class="legend-dot" style="background: var(--tier7);"></span> T6-8</div>
+                <div class="legend-item"><span class="legend-dot" style="background: var(--tier10);"></span> T9-12</div>
+                <div class="legend-item"><span class="legend-dot" style="background: var(--tier13);"></span> T13+</div>
+                <div class="legend-item"><span class="legend-dot" style="background: #ffd700; box-shadow: 0 0 6px #ffd700;"></span> Target</div>
+            </div>
+            <div class="stats" id="stats"></div>
         </div>
-        
-        <div class="legend">
-            <div class="legend-item"><span class="legend-dot" style="background: var(--tier1);"></span> T1 Base</div>
-            <div class="legend-item"><span class="legend-dot" style="background: var(--tier2);"></span> T2</div>
-            <div class="legend-item"><span class="legend-dot" style="background: var(--tier3);"></span> T3</div>
-            <div class="legend-item"><span class="legend-dot" style="background: var(--tier4);"></span> T4</div>
-            <div class="legend-item"><span class="legend-dot" style="background: var(--tier5);"></span> T5</div>
-            <div class="legend-item"><span class="legend-dot" style="background: var(--tier7);"></span> T6-8</div>
-            <div class="legend-item"><span class="legend-dot" style="background: var(--tier10);"></span> T9-12</div>
-            <div class="legend-item"><span class="legend-dot" style="background: var(--tier13);"></span> T13+</div>
-            <div class="legend-item"><span class="legend-dot" style="background: #ffd700; box-shadow: 0 0 6px #ffd700;"></span> Target</div>
+
+        <!-- ============ TIER BROWSER TAB ============ -->
+        <div class="tab-panel" id="panelBrowser">
+            <div class="panel-card">
+                <div class="browser-toolbar">
+                    <input type="text" id="browserFilter" placeholder="🔎 Filter items by name across all tiers..." autocomplete="off">
+                    <button class="btn btn-search" onclick="expandAllTiers()">⬇ Expand All</button>
+                    <button class="btn btn-clear" onclick="collapseAllTiers()">⬆ Collapse All</button>
+                </div>
+                <div class="browser-jump" id="browserJump"></div>
+            </div>
+            <div id="browserResults"></div>
         </div>
-        <div class="stats" id="stats"></div>
     </div>
 
     <script>
         // ============================================
-        // ITEM DESCRIPTIONS
+        // ITEM DESCRIPTIONS (hand-written, used when available)
         // ============================================
         const itemDescriptions = {
             "Dirt": "The most common block. Found everywhere!",
@@ -737,16 +846,65 @@
             "Disco Ball": "Window + Boombox. Party time!",
             "Steel Block": "Purple Block + Portcullis.",
         };
-        
-        function getItemDescription(name) { return itemDescriptions[name] || ''; }
-        
+
+        // ============================================
+        // ICON RESOLVER (keyword-based, covers every item automatically)
+        // ============================================
+        const iconOverrides = {
+            "Dirt": "🟫", "Lava": "🔥", "Rock": "🪨", "Cave Background": "⬛", "Sand": "🏖️",
+            "Dragon Gate": "🐉", "Rainbow Wings": "🌈", "Mini Mammoth Leash": "🦣",
+            "Diamond Ring": "💍", "Golden Block": "🪙", "Disco Ball": "🪩", "Steel Block": "⚙️"
+        };
+
+        const iconRules = [
+            [/dragon/i, "🐉"], [/rainbow/i, "🌈"], [/mammoth/i, "🦣"],
+            [/diamond|crystal|ruby|emerald|\bgem\b/i, "💎"], [/gold/i, "🪙"], [/disco/i, "🪩"],
+            [/wing/i, "🦋"], [/fire|flame|torch|campfire/i, "🔥"], [/lava/i, "🌋"],
+            [/ice|snow|frost|frozen|winter/i, "❄️"], [/water|bucket|ocean|sea|wave|fish|shark|coral/i, "💧"],
+            [/wood|log|plank|barrel/i, "🪵"], [/tree/i, "🌳"],
+            [/grass|leaf|foliage|bush|hedge|vine|seaweed/i, "🌿"],
+            [/flower|rose|daisy|poppy|petal/i, "🌸"],
+            [/rock|stone|boulder|granite|marble|sandstone|brick/i, "🪨"], [/sand/i, "🏖️"],
+            [/dirt|mud|soil/i, "🟫"], [/glass|window|porthole/i, "🪟"],
+            [/door|gate|portcullis/i, "🚪"], [/\bsign\b/i, "🪧"],
+            [/wallpaper|background|painting|mural/i, "🖼️"],
+            [/chair|table|bed|couch|dresser|desk|bookcase|shelf/i, "🪑"],
+            [/hat|cap\b|helmet|crown|headband|beret|halo|headdress/i, "🎩"],
+            [/glasses|goggles|specs|monocle|visor/i, "👓"],
+            [/shirt|vest|coat|jacket|blouse|dress|robe|tuxedo|sweater|apron|pajama/i, "👕"],
+            [/pants|shorts|jeans|skirt|leggings|bottoms|bikini|thong/i, "👖"],
+            [/shoe|boot|slipper|sandal/i, "👞"],
+            [/hair|beard|mustache|stache|wig|bangs|ponytail|afro/i, "💇"],
+            [/sword|axe|gun|cannon|weapon|pitchfork|bat\b|spikes|thruster/i, "⚔️"],
+            [/music|note|radio|boombox|drum|piano|guitar|victrola|headphone/i, "🎵"],
+            [/book|chalkboard|scoreboard|bulletin/i, "📖"],
+            [/cow|buffalo|chicken|shark|clam|jellyfish/i, "🐄"],
+            [/robot|tech|cyber|compu|circuit|whatchamacallit/i, "🤖"],
+            [/space|rocket|portal|astronaut|planet|martian|mars/i, "🚀"], [/\bstar\b/i, "⭐"],
+            [/skull|skeleton|ghost|zombie|evil|devil|darkness|gargoyle/i, "💀"],
+            [/\begg\b/i, "🥚"], [/chemical|acid|toxic|laboratory|science/i, "⚗️"],
+            [/clock|watch/i, "⏰"], [/block/i, "🧱"], [/wall\b/i, "🧱"],
+        ];
+
+        const iconCache = new Map();
+        function getItemIcon(name) {
+            if (iconCache.has(name)) return iconCache.get(name);
+            let icon = iconOverrides[name];
+            if (!icon) {
+                const rule = iconRules.find(([re]) => re.test(name));
+                icon = rule ? rule[1] : "🧬";
+            }
+            iconCache.set(name, icon);
+            return icon;
+        }
+
         // ============================================
         // DATABASE
         // ============================================
         const recipes = new Map();
         const tier1Seeds = new Set([
-            "Dirt", "Lava", "Rock", "Cave Background", "Sand", "Martian Soil", 
-            "Mars Rock", "Obelisk", "Sandstone Wall", "Boulder", "Garbage", 
+            "Dirt", "Lava", "Rock", "Cave Background", "Sand", "Martian Soil",
+            "Mars Rock", "Obelisk", "Sandstone Wall", "Boulder", "Garbage",
             "Ocean Rock", "Magic Egg", "Deep Sand", "Deep Rock", "Crystal Block",
             "Hedge", "Sequoia Tree", "Buffalo", "Swiss Cheese Block",
             "Pastel Blue Block", "Pastel Pink Block", "Pastel Yellow Block",
@@ -758,7 +916,7 @@
             "Bread", "Dough", "Chemical P", "Chemical Y", "Chemical B",
             "Chemical G", "Chemical R", "Mysterious Chemical", "Transmog Crystal"
         ]);
-        
+
         const recipeList = [
             "Door = Dirt + Cave Background", "Grass = Dirt + Rock", "Wood Block = Dirt + Lava",
             "Glass Pane = Rock + Lava", "Sign = Cave Background + Rock", "Lava Rock = Lava + Cave Background",
@@ -795,7 +953,7 @@
             "Sheet Music: Blank = Super Crate Box + White Block", "Red Bricks = Red Block + Bricks",
             "Pencil = Yellow Block + Wood Block", "Worthless Rags = Dirt + Mud Glob",
             "Barn Block = Super Crate Box + Red Block", "Red Wood Wall = Red Block + Wooden Background",
-            "Rock Platform = Cliffside + Martian Rock", "Baseball Cap = Bush + Wooden Platform",
+            "Rock Platform = Cliffside + Mars Rock", "Baseball Cap = Bush + Wooden Platform",
             "Portcullis = Dungeon Door + Death Spikes", "Olde Timey Radio = Toilet + Dungeon Door",
             "Spikey Hair = Death Spikes + Yellow Block", "Afro = Bush + Black Block",
             "Patent Leather Shoes = Brick Background + Grey Block", "Green Blouse = Bush + Green Block",
@@ -998,7 +1156,7 @@
             "Snowy Rocks = Ice + Rock", "Winter Scarf = Snowy Rocks + Aqua Block",
             "Yeonnalligi = Blue Portal + Orange Portal", "Holiday Gift Box = Slot Machine + Treasure Chest"
         ];
-        
+
         recipeList.forEach(line => {
             if (line.includes(" = ")) {
                 const [result, ingredients] = line.split(" = ");
@@ -1006,79 +1164,152 @@
                 if (ing1 && ing2 && result) recipes.set(result.trim(), [ing1.trim(), ing2.trim()]);
             }
         });
-        
+
+        // ============================================
+        // TIER ENGINE (intrinsic per-item tier, memoized, cycle-safe)
+        // ============================================
+        const tierCache = new Map();
+        function computeTier(name, stack) {
+            if (tierCache.has(name)) return tierCache.get(name);
+            if (tier1Seeds.has(name)) { tierCache.set(name, 1); return 1; }
+            const recipe = recipes.get(name);
+            if (!recipe) { tierCache.set(name, null); return null; }
+            stack = stack || new Set();
+            if (stack.has(name)) return null; // cycle guard — do not cache
+            stack.add(name);
+            const [a, b] = recipe;
+            const ta = computeTier(a, stack);
+            const tb = computeTier(b, stack);
+            stack.delete(name);
+            if (ta == null || tb == null) return null;
+            const t = 1 + Math.max(ta, tb);
+            tierCache.set(name, t);
+            return t;
+        }
+
+        function getItemDescription(name) {
+            if (itemDescriptions[name]) return itemDescriptions[name];
+            if (tier1Seeds.has(name)) return "A naturally occurring base seed — no splicing required.";
+            const recipe = recipes.get(name);
+            if (!recipe) return "";
+            const tier = computeTier(name);
+            return `Splice ${recipe[0]} with ${recipe[1]} to create this Tier ${tier ?? "?"} item.`;
+        }
+
         // ============================================
         // ZOOM STATE
         // ============================================
         let currentZoom = 1;
-        let currentView = 'tree';
-        
+        let currentView = 'compact';
+        let currentMainTab = 'splicer';
+
         function zoomTree(delta) {
             currentZoom = Math.max(0.25, Math.min(2, currentZoom + delta));
             currentZoom = Math.round(currentZoom * 100) / 100;
             applyZoom();
         }
-        
+
         function resetZoom() {
             currentZoom = 1;
             applyZoom();
         }
-        
+
         function applyZoom() {
             const container = document.querySelector('.tree-view .tree-container');
-            if (container) {
-                container.style.transform = `scale(${currentZoom})`;
-            }
+            if (container) container.style.transform = `scale(${currentZoom})`;
             const zoomLevel = document.getElementById('zoomLevel');
-            if (zoomLevel) {
-                zoomLevel.textContent = Math.round(currentZoom * 100) + '%';
-            }
+            if (zoomLevel) zoomLevel.textContent = Math.round(currentZoom * 100) + '%';
         }
-        
+
+        // Scale a freshly rendered tree down so its full width fits the viewport,
+        // and center the scroll — wide trees otherwise render far outside view.
+        function fitTreeToView() {
+            const flowchart = document.getElementById('flowchart');
+            const container = flowchart.querySelector('.tree-container');
+            if (!container) return;
+            container.style.transform = 'scale(1)';
+            const naturalWidth = container.scrollWidth;
+            const availableWidth = flowchart.clientWidth - 30;
+            const fitScale = Math.max(0.25, Math.min(1, availableWidth / naturalWidth));
+            currentZoom = Math.round(fitScale * 100) / 100;
+            applyZoom();
+            // Chrome computes scroll overflow from the pre-transform box, and transform-origin
+            // is "top center", so the visual midpoint after scaling stays at naturalWidth / 2 —
+            // center using the UNSCALED width, not naturalWidth * currentZoom.
+            flowchart.scrollLeft = Math.max(0, (naturalWidth - flowchart.clientWidth) / 2);
+            flowchart.scrollTop = 0;
+        }
+
         // Ctrl+Scroll zoom
         document.addEventListener('wheel', function(e) {
             if (e.ctrlKey && currentView === 'tree') {
                 e.preventDefault();
-                const delta = e.deltaY > 0 ? -0.1 : 0.1;
-                zoomTree(delta);
+                zoomTree(e.deltaY > 0 ? -0.1 : 0.1);
             }
         }, { passive: false });
-        
+
         // ============================================
-        // TREE FUNCTIONS
+        // MAIN TAB SWITCHING
         // ============================================
-        function buildTree(itemName, depth = 0, visited = new Set()) {
-            if (depth > 15) return { name: itemName, children: [], tooDeep: true, tier: 'deep', depth };
-            if (visited.has(itemName)) return { name: itemName, children: [], cycle: true, tier: 'cycle', depth };
-            visited.add(itemName);
-            if (tier1Seeds.has(itemName)) return { name: itemName, children: [], isTier1: true, tier: 1, depth };
-            const recipe = recipes.get(itemName);
-            if (!recipe) return { name: itemName, children: [], unknown: true, tier: 'unknown', depth };
-            const [ing1, ing2] = recipe;
-            return {
-                name: itemName, recipe: `${ing1} + ${ing2}`, tier: depth + 1, depth,
-                children: [buildTree(ing1, depth + 1, new Set(visited)), buildTree(ing2, depth + 1, new Set(visited))]
-            };
+        function setMainTab(tab) {
+            currentMainTab = tab;
+            document.getElementById('tabBtnSplicer').classList.toggle('active', tab === 'splicer');
+            document.getElementById('tabBtnBrowser').classList.toggle('active', tab === 'browser');
+            document.getElementById('panelSplicer').classList.toggle('active', tab === 'splicer');
+            document.getElementById('panelBrowser').classList.toggle('active', tab === 'browser');
+            if (tab === 'browser' && !document.getElementById('browserResults').dataset.built) {
+                renderTierBrowser();
+            }
         }
-        
-        function getBaseSeeds(node, seeds = new Set()) {
-            if (!node) return seeds;
-            if (node.isTier1) seeds.add(node.name);
-            if (node.children) node.children.forEach(c => getBaseSeeds(c, seeds));
-            return seeds;
+
+        // ============================================
+        // DEPENDENCY CLOSURE (unique-items-only graph — no exponential blowup)
+        // ============================================
+        function buildClosure(target) {
+            const closure = new Map();
+            const queue = [target];
+            const seen = new Set([target]);
+            while (queue.length) {
+                const name = queue.shift();
+                const isBase = tier1Seeds.has(name);
+                const recipe = recipes.get(name);
+                const tier = computeTier(name);
+                closure.set(name, {
+                    name,
+                    tier: tier == null ? 'unknown' : tier,
+                    recipe: (!isBase && recipe) ? `${recipe[0]} + ${recipe[1]}` : null,
+                    isBase,
+                    unknown: tier == null && !isBase
+                });
+                if (recipe && !isBase) {
+                    recipe.forEach(ing => { if (!seen.has(ing)) { seen.add(ing); queue.push(ing); } });
+                }
+            }
+            return closure;
         }
-        
-        function getTreeLevels(node, level = 0, levels = new Map()) {
-            if (!node) return levels;
-            if (!levels.has(level)) levels.set(level, []);
-            const names = levels.get(level).map(n => n.name);
-            if (!names.includes(node.name)) levels.get(level).push(node);
-            if (node.children) node.children.forEach(c => getTreeLevels(c, level + 1, levels));
-            return levels;
+
+        function buildTreeDeduped(target) {
+            const rendered = new Set([target]);
+            function build(name, isRoot) {
+                const isBase = tier1Seeds.has(name);
+                const recipe = recipes.get(name);
+                const tier = computeTier(name);
+                const node = { name, tier: tier == null ? 'unknown' : tier, isBase, unknown: tier == null && !isBase };
+                if (isBase || !recipe) return node;
+                node.recipe = `${recipe[0]} + ${recipe[1]}`;
+                if (!isRoot && rendered.has(name)) {
+                    node.collapsed = true;
+                    return node;
+                }
+                rendered.add(name);
+                node.children = [build(recipe[0], false), build(recipe[1], false)];
+                return node;
+            }
+            return build(target, true);
         }
-        
+
         function getTierClass(tier) {
-            if (tier === 'unknown' || tier === 'deep' || tier === 'cycle') return 'tier-unknown';
+            if (tier === 'unknown') return 'tier-unknown';
             if (tier <= 1) return 'tier-1'; if (tier === 2) return 'tier-2'; if (tier === 3) return 'tier-3';
             if (tier === 4) return 'tier-4'; if (tier === 5) return 'tier-5'; if (tier <= 6) return 'tier-6';
             if (tier <= 7) return 'tier-7'; if (tier <= 8) return 'tier-8'; if (tier <= 9) return 'tier-9';
@@ -1086,64 +1317,47 @@
             if (tier <= 13) return 'tier-13'; if (tier <= 14) return 'tier-14';
             return 'tier-15';
         }
-        
+
         function getTierTagClass(tier) {
-            if (tier <= 1) return 'tag-1'; if (tier <= 2) return 'tag-2';
-            if (tier <= 3) return 'tag-3'; if (tier <= 4) return 'tag-4';
-            return 'tag-5';
+            if (typeof tier !== 'number') return 'tag-thigh';
+            if (tier <= 10) return `tag-t${tier}`;
+            return 'tag-thigh';
         }
-        
+
         function createItemCard(node, isTarget = false) {
             const tierClass = isTarget ? 'tier-target' : getTierClass(node.tier);
             const desc = getItemDescription(node.name);
+            const icon = getItemIcon(node.name);
             let tagHtml = '';
             if (!isTarget && node.tier && typeof node.tier === 'number') {
                 tagHtml = `<span class="tier-tag ${getTierTagClass(node.tier)}">T${node.tier}</span>`;
             }
-            // Shorten long recipe text
             let recipeText = '';
-            if (node.recipe && !node.isTier1 && !node.unknown) {
+            if (node.recipe && !node.isBase && !node.unknown) {
                 recipeText = node.recipe;
                 if (recipeText.length > 28) recipeText = recipeText.substring(0, 26) + '...';
             }
-            return `<div class="item-card ${tierClass}" onclick="quickSearch('${node.name.replace(/'/g, "\\'")}')" title="${node.name}">
+            const safeName = node.name.replace(/'/g, "\\'");
+            return `<div class="item-card ${tierClass}" onclick="quickSearch('${safeName}')" title="${node.name}${node.recipe ? ' = ' + node.recipe : ''}">
+                <div class="item-icon">${icon}</div>
                 <div class="item-name">${node.name}</div>${tagHtml}
                 ${recipeText ? `<div class="item-recipe">🧪 ${recipeText}</div>` : ''}
-                ${node.isTier1 ? '<div class="item-recipe" style="color:#4caf50;">🌱 Base</div>' : ''}
+                ${node.isBase ? '<div class="item-recipe" style="color:#8de85a;">🌱 Base</div>' : ''}
+                ${node.collapsed ? '<div class="ref-chip">🔗 shown above</div>' : ''}
                 ${desc ? `<div class="item-desc">${desc}</div>` : ''}
                 ${node.unknown ? '<div class="item-recipe" style="color:#f44336;">❓ Unknown</div>' : ''}
             </div>`;
         }
-        
-        function renderTreeView(node, isRoot = true) {
+
+        function renderTreeView(node) {
             if (!node) return '';
-            let html = '';
-            if (isRoot) {
-                html = `<div class="tree-root">${createItemCard(node, true)}`;
-                if (node.children && node.children.length > 0 && !node.isTier1) {
-                    html += `<div class="tree-children">`;
-                    if (node.recipe) {
-                        let label = node.recipe;
-                        if (label.length > 35) label = label.substring(0, 33) + '...';
-                        html += `<span class="connector-label">🧬 ${label}</span>`;
-                    }
-                    node.children.forEach(c => html += renderTreeBranch(c));
-                    html += `</div>`;
-                }
-                html += `</div>`;
-            }
-            return html;
-        }
-        
-        function renderTreeBranch(node) {
-            if (!node) return '';
-            let html = `<div class="tree-branch">${createItemCard(node, false)}`;
-            if (node.children && node.children.length > 0 && !node.isTier1) {
+            let html = `<div class="tree-root">${createItemCard(node, true)}`;
+            if (node.children && node.children.length > 0) {
                 html += `<div class="tree-children">`;
                 if (node.recipe) {
                     let label = node.recipe;
-                    if (label.length > 30) label = label.substring(0, 28) + '...';
-                    html += `<span class="connector-label">🧬 ${label}</span>`;
+                    if (label.length > 35) label = label.substring(0, 33) + '...';
+                    html += `<span class="connector-label" title="${node.recipe}">🧬 ${label}</span>`;
                 }
                 node.children.forEach(c => html += renderTreeBranch(c));
                 html += `</div>`;
@@ -1151,32 +1365,59 @@
             html += `</div>`;
             return html;
         }
-        
-        function renderCompactView(tree) {
-            const levels = getTreeLevels(tree);
+
+        function renderTreeBranch(node) {
+            if (!node) return '';
+            let html = `<div class="tree-branch">${createItemCard(node, false)}`;
+            if (node.children && node.children.length > 0) {
+                html += `<div class="tree-children">`;
+                if (node.recipe) {
+                    let label = node.recipe;
+                    if (label.length > 30) label = label.substring(0, 28) + '...';
+                    html += `<span class="connector-label" title="${node.recipe}">🧬 ${label}</span>`;
+                }
+                node.children.forEach(c => html += renderTreeBranch(c));
+                html += `</div>`;
+            }
+            html += `</div>`;
+            return html;
+        }
+
+        function renderCompactView(target, closure) {
+            const byTier = new Map();
+            closure.forEach(item => {
+                const key = item.tier;
+                if (!byTier.has(key)) byTier.set(key, []);
+                byTier.get(key).push(item);
+            });
+            const numericTiers = Array.from(byTier.keys()).filter(t => typeof t === 'number').sort((a, b) => b - a);
+            const hasUnknown = byTier.has('unknown');
+            const orderedTiers = hasUnknown ? [...numericTiers, 'unknown'] : numericTiers;
+
             let html = '';
-            const maxLevel = Math.max(...levels.keys());
-            levels.forEach((nodes, level) => {
-                const isTarget = level === 0;
-                const sampleNode = nodes[0];
-                const tierLabel = isTarget ? '🎯 TARGET' : sampleNode.isTier1 ? '🌱 TIER 1 — BASE' : `🔨 TIER ${sampleNode.tier}`;
-                const badgeClass = isTarget ? 'tier-target' : getTierClass(sampleNode.tier);
-                html += `<div class="tree-level"><div class="level-header"><span class="level-badge ${badgeClass}">${tierLabel}</span><span class="level-count">${nodes.length} item${nodes.length !== 1 ? 's' : ''}</span></div><div class="level-items">`;
-                nodes.forEach(n => html += createItemCard(n, isTarget));
-                html += `</div>${level < maxLevel ? '<div class="level-arrow">⬇ SPLICE TO MAKE ⬇</div>' : ''}</div>`;
+            orderedTiers.forEach((tierKey, idx) => {
+                const items = byTier.get(tierKey).sort((a, b) => a.name.localeCompare(b.name));
+                const isTargetTier = items.some(i => i.name === target);
+                const badgeClass = tierKey === 'unknown' ? 'tier-unknown' : getTierClass(tierKey);
+                const label = tierKey === 'unknown' ? '❓ UNRESOLVED' : (tierKey === 1 ? '🌱 TIER 1 — BASE SEEDS' : `🔨 TIER ${tierKey}`);
+                html += `<div class="tree-level"><div class="level-header"><span class="level-badge ${badgeClass}">${label}</span><span class="level-count">${items.length} item${items.length !== 1 ? 's' : ''}</span></div><div class="level-items">`;
+                items.forEach(n => html += createItemCard(n, n.name === target));
+                html += `</div></div>`;
+                if (idx < orderedTiers.length - 1) html += `<div class="level-arrow">⬇ SPLICE UP ⬇</div>`;
             });
             return html;
         }
-        
-        function renderListView(tree) {
-            const baseSeeds = getBaseSeeds(tree);
-            let html = '<div class="section"><h3>🎯 Target Item</h3><div class="items-grid">' + createItemCard(tree, true) + '</div></div>';
-            html += `<div class="section"><h3>🌱 Base Seeds Needed (${baseSeeds.size} total)</h3><div class="items-grid">`;
-            Array.from(baseSeeds).sort().forEach(s => html += createItemCard({name: s, isTier1: true, tier: 1}, false));
+
+        function renderListView(closure, target) {
+            const targetNode = closure.get(target);
+            const baseSeeds = Array.from(closure.values()).filter(n => n.isBase).sort((a, b) => a.name.localeCompare(b.name));
+            let html = '<div class="section"><h3>🎯 Target Item</h3><div class="items-grid">' + createItemCard(targetNode, true) + '</div></div>';
+            html += `<div class="section"><h3>🌱 Base Seeds Needed (${baseSeeds.length} total)</h3><div class="items-grid">`;
+            baseSeeds.forEach(s => html += createItemCard(s, false));
             html += '</div></div>';
             return html;
         }
-        
+
         function searchItems(query) {
             const results = new Set(), lq = query.toLowerCase();
             recipes.forEach((v, k) => { if (k.toLowerCase().includes(lq)) results.add(k); });
@@ -1187,24 +1428,27 @@
                 return a.localeCompare(b);
             });
         }
-        
+
         function updateSuggestions() {
             const q = document.getElementById('searchInput').value.trim(), div = document.getElementById('suggestions');
             if (q.length < 2) { div.innerHTML = ''; return; }
             div.innerHTML = searchItems(q).slice(0, 20).map(i => `<span class="suggestion-chip" onclick="quickSearch('${i.replace(/'/g, "\\'")}')">${i}</span>`).join('');
         }
-        
-        function quickSearch(name) { document.getElementById('searchInput').value = name; document.getElementById('suggestions').innerHTML = ''; generateFlowchart(); }
-        
+
+        function quickSearch(name) {
+            setMainTab('splicer');
+            document.getElementById('searchInput').value = name;
+            document.getElementById('suggestions').innerHTML = '';
+            generateFlowchart();
+        }
+
         function setView(view) {
             currentView = view;
-            document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
-            document.querySelectorAll('.view-btn').forEach(b => { if (b.textContent.toLowerCase().includes(view.slice(0,4))) b.classList.add('active'); });
-            // Show/hide zoom controls
+            document.querySelectorAll('.view-btn').forEach(b => b.classList.toggle('active', b.dataset.view === view));
             document.getElementById('zoomControls').style.display = view === 'tree' ? 'flex' : 'none';
             if (document.getElementById('searchInput').value.trim()) generateFlowchart();
         }
-        
+
         function generateFlowchart() {
             const input = document.getElementById('searchInput'), flowchart = document.getElementById('flowchart'), stats = document.getElementById('stats');
             const itemName = input.value.trim();
@@ -1218,43 +1462,112 @@
             flowchart.innerHTML = '<div style="text-align:center;color:var(--gold);padding:30px;">🔄 Generating...</div>';
             setTimeout(() => {
                 try {
-                    const tree = buildTree(searchName), baseSeeds = getBaseSeeds(tree);
+                    const closure = buildClosure(searchName);
+                    const baseSeedCount = Array.from(closure.values()).filter(n => n.isBase).length;
                     flowchart.classList.remove('tree-view', 'compact-view', 'list-view');
                     flowchart.classList.add(`${currentView}-view`);
-                    
-                    // Reset zoom on new search
+
                     currentZoom = 1;
-                    
-                    let html = currentView === 'tree' ? `<div class="tree-container" style="transform:scale(1)">${renderTreeView(tree)}</div>` : currentView === 'compact' ? `<div class="tree-container">${renderCompactView(tree)}</div>` : renderListView(tree);
-                    flowchart.innerHTML = html;
-                    
-                    // Update zoom display
+
+                    let html;
+                    let note = '';
+                    if (currentView === 'tree') {
+                        const tree = buildTreeDeduped(searchName);
+                        html = `<div class="tree-container" style="transform:scale(1)">${renderTreeView(tree)}</div>`;
+                        if (closure.size > 40) note = `<div class="info-note">This chain uses ${closure.size} unique items — branches marked "🔗 shown above" are duplicates already expanded elsewhere. Try Pipeline View for an easier read.</div>`;
+                    } else if (currentView === 'compact') {
+                        html = `<div class="tree-container">${renderCompactView(searchName, closure)}</div>`;
+                    } else {
+                        html = renderListView(closure, searchName);
+                    }
+                    flowchart.innerHTML = html + note;
+
                     document.getElementById('zoomControls').style.display = currentView === 'tree' ? 'flex' : 'none';
+                    if (currentView === 'tree') fitTreeToView();
                     const zoomLevel = document.getElementById('zoomLevel');
-                    if (zoomLevel) zoomLevel.textContent = '100%';
-                    
+                    if (zoomLevel && currentView !== 'tree') zoomLevel.textContent = '100%';
+
                     const desc = getItemDescription(searchName);
-                    stats.innerHTML = `🎯 <strong style="color:#ffd700;">${searchName}</strong> • 🌱 <strong style="color:#4caf50;">${baseSeeds.size}</strong> base seeds`;
+                    const targetTier = closure.get(searchName).tier;
+                    stats.innerHTML = `🎯 <strong style="color:#ffd700;">${searchName}</strong> • 🏷️ Tier ${targetTier} • 🌱 <strong style="color:#8de85a;">${baseSeedCount}</strong> base seeds • 🧩 <strong>${closure.size}</strong> unique items`;
                     if (desc) stats.innerHTML += `<br>📝 "${desc}"`;
                     if (searchName !== itemName) stats.innerHTML += `<br>💡 Closest match: "${searchName}"`;
                 } catch (e) { flowchart.innerHTML = `<div class="error-message">Error: ${e.message}</div>`; }
             }, 60);
         }
-        
+
         function clearFlowchart() {
             document.getElementById('searchInput').value = '';
             document.getElementById('suggestions').innerHTML = '';
             document.getElementById('zoomControls').style.display = 'none';
             currentZoom = 1;
-            document.getElementById('flowchart').innerHTML = `<div class="empty-state"><div style="font-size:50px;margin-bottom:15px;">🔮</div><h3>Ready to Splice!</h3><p>Search for any item to see its complete crafting tree</p><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;"><span class="suggestion-chip" onclick="quickSearch('Dragon Gate')">🐉 Dragon Gate</span><span class="suggestion-chip" onclick="quickSearch('Rainbow Wings')">🦋 Rainbow Wings</span><span class="suggestion-chip" onclick="quickSearch('Mini Mammoth Leash')">🦣 Mini Mammoth</span><span class="suggestion-chip" onclick="quickSearch('Diamond Ring')">💍 Diamond Ring</span><span class="suggestion-chip" onclick="quickSearch('Golden Block')">✨ Golden Block</span></div></div>`;
+            document.getElementById('flowchart').innerHTML = `<div class="empty-state"><div style="font-size:50px;margin-bottom:15px;">🔮</div><h3>Ready to Splice!</h3><p>Search for any item to see its complete crafting pipeline</p><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;"><span class="suggestion-chip" onclick="quickSearch('Dragon Gate')">🐉 Dragon Gate</span><span class="suggestion-chip" onclick="quickSearch('Rainbow Wings')">🌈 Rainbow Wings</span><span class="suggestion-chip" onclick="quickSearch('Mini Mammoth Leash')">🦣 Mini Mammoth</span><span class="suggestion-chip" onclick="quickSearch('Diamond Ring')">💍 Diamond Ring</span><span class="suggestion-chip" onclick="quickSearch('Golden Block')">🪙 Golden Block</span></div></div>`;
             document.getElementById('stats').innerHTML = '';
             document.getElementById('flowchart').classList.remove('tree-view', 'compact-view', 'list-view');
         }
-        
+
+        // ============================================
+        // TIER BROWSER
+        // ============================================
+        function getAllItemsList() {
+            const names = new Set([...recipes.keys(), ...tier1Seeds]);
+            return Array.from(names).map(name => {
+                const isBase = tier1Seeds.has(name);
+                const recipe = recipes.get(name);
+                const tier = computeTier(name);
+                return { name, tier: tier == null ? 'unknown' : tier, recipe: (!isBase && recipe) ? `${recipe[0]} + ${recipe[1]}` : null, isBase, unknown: tier == null && !isBase };
+            });
+        }
+
+        function renderTierBrowser() {
+            const items = getAllItemsList();
+            const byTier = new Map();
+            items.forEach(item => {
+                if (!byTier.has(item.tier)) byTier.set(item.tier, []);
+                byTier.get(item.tier).push(item);
+            });
+            const numericTiers = Array.from(byTier.keys()).filter(t => typeof t === 'number').sort((a, b) => a - b);
+            const hasUnknown = byTier.has('unknown');
+            const orderedTiers = hasUnknown ? [...numericTiers, 'unknown'] : numericTiers;
+
+            const jump = document.getElementById('browserJump');
+            jump.innerHTML = orderedTiers.map(t => `<span class="jump-chip" onclick="document.getElementById('tierSection-${t}').scrollIntoView({behavior:'smooth', block:'start'})">${t === 'unknown' ? '❓' : 'T' + t}</span>`).join('');
+
+            const results = document.getElementById('browserResults');
+            results.innerHTML = orderedTiers.map(tierKey => {
+                const tierItems = byTier.get(tierKey).sort((a, b) => a.name.localeCompare(b.name));
+                const badgeClass = tierKey === 'unknown' ? 'tier-unknown' : getTierClass(tierKey);
+                const label = tierKey === 'unknown' ? '❓ UNRESOLVED RECIPES' : (tierKey === 1 ? '🌱 TIER 1 — BASE SEEDS' : `🔨 TIER ${tierKey}`);
+                const cardsHtml = tierItems.map(n => createItemCard(n, false)).join('');
+                return `<details class="tier-section" id="tierSection-${tierKey}" ${tierKey <= 2 ? 'open' : ''} data-tier="${tierKey}">
+                    <summary><span class="caret">▶</span><span class="level-badge ${badgeClass}">${label}</span><span class="level-count">${tierItems.length} item${tierItems.length !== 1 ? 's' : ''}</span></summary>
+                    <div class="tier-body">${cardsHtml}</div>
+                </details>`;
+            }).join('');
+            results.dataset.built = '1';
+        }
+
+        function expandAllTiers() { document.querySelectorAll('.tier-section').forEach(d => d.open = true); }
+        function collapseAllTiers() { document.querySelectorAll('.tier-section').forEach(d => d.open = false); }
+
+        function filterTierBrowser() {
+            const q = document.getElementById('browserFilter').value.trim().toLowerCase();
+            document.querySelectorAll('.tier-section').forEach(section => {
+                let visibleCount = 0;
+                section.querySelectorAll('.item-card').forEach(card => {
+                    const name = card.querySelector('.item-name').textContent.toLowerCase();
+                    const match = !q || name.includes(q);
+                    card.style.display = match ? '' : 'none';
+                    if (match) visibleCount++;
+                });
+                section.style.display = visibleCount > 0 ? '' : 'none';
+                if (q) section.open = visibleCount > 0;
+            });
+        }
+
         document.getElementById('searchInput').addEventListener('input', updateSuggestions);
         document.getElementById('searchInput').addEventListener('keypress', e => { if (e.key === 'Enter') generateFlowchart(); });
-        
-        console.log('✅ Ready with zoom controls!');
+        document.getElementById('browserFilter').addEventListener('input', filterTierBrowser);
     </script>
 </body>
 </html>
